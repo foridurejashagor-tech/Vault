@@ -8,42 +8,59 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d29;--mut:#6b7080;--pri:#3f51b5;--bd:#dfe2ec;--err:#c62828}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042}}
-:root[data-theme=dark]{--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042}
-.menu{position:fixed;top:56px;right:12px;width:min(300px,92vw);max-height:80vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 24px #0005;z-index:8;padding:6px 0}
-.menu h4{margin:10px 16px 2px;font-size:12px;color:var(--mut);text-transform:uppercase}
-.menu button{display:block;width:100%;text-align:left;background:none;color:var(--tx);border-radius:0;padding:12px 16px}
-.menu button:active{background:var(--bd)}
-.menu .em{padding:6px 16px;color:var(--mut);font-size:14px;word-break:break-all}
-.opt{display:block;width:100%;margin:6px 0}
-.opt.on{outline:2px solid var(--pri)}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d29;--mut:#6b7080;--pri:#3f51b5;--bd:#dfe2ec;--err:#c62828;--ov:rgba(246,247,251,.84)}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ov:rgba(18,19,26,.84)}}
+:root[data-mode=dark]{--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ov:rgba(18,19,26,.84)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:16px}
+#bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+#bg.has::after{content:'';position:absolute;inset:0;background:var(--ov)}
 .wrap{max-width:560px;margin:0 auto;padding:16px;padding-bottom:96px}
-h1,h2{margin:8px 0}
+h1,h2,h3{margin:8px 0}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:16px;font-family:inherit}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+input[type=range]{padding:0}
+input[type=color]{height:44px;padding:2px}
 textarea{min-height:160px}
 button{padding:12px 16px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:16px;cursor:pointer}
-button.sec{background:transparent;color:var(--pri);border:1px solid var(--bd)}
+button.sec{background:var(--card);color:var(--pri);border:1px solid var(--bd)}
 button.link{background:none;color:var(--pri);padding:8px}
-button.danger{background:var(--err)}
+button.danger{background:var(--err);color:#fff}
 button.full{width:100%;margin-top:8px}
+button:disabled{opacity:.6}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
 .item b{display:block}.item small{color:var(--mut)}
-.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;white-space:nowrap}
 .chip.on{background:var(--pri);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
 .fab{position:fixed;right:20px;bottom:24px;width:60px;height:60px;border-radius:50%;font-size:32px;padding:0;box-shadow:0 4px 12px #0004}
 .mut{color:var(--mut);font-size:14px}
 .banner{background:var(--card);border:1px dashed var(--pri);border-radius:12px;padding:12px;margin:8px 0}
 img.pv{max-width:100%;border-radius:10px;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90%}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90%}
 .center{text-align:center;padding-top:15vh}
+.menu{position:fixed;top:56px;right:12px;width:min(300px,92vw);max-height:80vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 24px #0005;z-index:8;padding:6px 0}
+.menu button{display:block;width:100%;text-align:left;background:none;color:var(--tx);border-radius:0;padding:12px 16px}
+.menu button:active{background:var(--bd)}
+.menu .em{padding:6px 16px;color:var(--mut);font-size:14px;word-break:break-all}
+.opt{display:block;width:100%;margin:6px 0;text-align:left}
+.opt.on{outline:2px solid var(--pri)}
+h4.sh{margin:18px 0 4px;font-size:13px;color:var(--mut);text-transform:uppercase}
+.pwr{position:relative}.pwr input{padding-right:48px}
+.eye{position:absolute;right:2px;top:8px;background:none!important;color:var(--mut)!important;padding:8px 10px;font-size:18px}
+.ov{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:var(--card);padding:16px;border-radius:14px;width:min(420px,100%);max-height:90vh;overflow:auto}
+.sw{display:inline-block;width:38px;height:38px;border-radius:50%;border:2px solid var(--bd);margin:4px;cursor:pointer;padding:0}
+.sw.on{outline:3px solid var(--tx)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;font-family:inherit}
 </style>
 </head>
 <body>
+<div id="bg"></div>
 <div id="app"></div>
 <div id="toast"></div>
 
@@ -60,8 +77,97 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const APP_VERSION = '1.2';
 
-// ---------- ছোট সাহায্যকারী ----------
+// ================= ভাষা / Language =================
+const I = {
+bn: {
+  tagline:'আপনার গোপন তথ্য, আপনার Gmail দিয়ে সুরক্ষিত', loginBtn:'Google দিয়ে লগইন', loginFail:'লগইন ব্যর্থ: {0}',
+  loading:'লোড হচ্ছে…', logout:'লগআউট', dbErr:'ডেটাবেস সমস্যা: {0}', wait:'অপেক্ষা করুন…', failed:'ব্যর্থ: {0}', back:'← ফিরুন', save:'সেভ', saved:'সেভ হয়েছে', cancel:'বাতিল', yes:'হ্যাঁ', no:'না', done:'হয়েছে',
+  setupTitle:'ভল্ট সেটআপ', masterPw:'মাস্টার পাসওয়ার্ড', masterNote:'ভুলে গেলে সিকিউরিটি প্রশ্ন ছাড়া ডেটা ফেরত পাওয়া যাবে না।',
+  pwPh:'পাসওয়ার্ড (৮+, A-Z, a-z, 0-9, @#$!)', pwAgain:'আবার লিখুন', newPwPh:'নতুন পাসওয়ার্ড (৮+, A-Z, a-z, 0-9, @#$!)', newPwAgain:'নতুন পাসওয়ার্ড আবার লিখুন', curPw:'বর্তমান মাস্টার পাসওয়ার্ড',
+  secQs:'৩টি সিকিউরিটি প্রশ্ন', secNote:'এমন উত্তর দিন যা অন্য কেউ অনুমান করতে পারবে না। ছোট/বড় হাতের পার্থক্য নেই।', qn:'প্রশ্ন {0}', an:'উত্তর {0}', newQn:'নতুন প্রশ্ন {0}',
+  createVault:'ভল্ট তৈরি করুন', pwMismatch:'পাসওয়ার্ড মিলছে না', needQA:'৩টি প্রশ্ন ও উত্তর দিন',
+  pe8:'পাসওয়ার্ড কমপক্ষে ৮ অক্ষর হতে হবে', peU:'কমপক্ষে ১টি বড় হাতের ইংরেজি অক্ষর (A-Z) দিন', peL:'কমপক্ষে ১টি ছোট হাতের ইংরেজি অক্ষর (a-z) দিন', peD:'কমপক্ষে ১টি সংখ্যা (0-9) দিন', peS:'কমপক্ষে ১টি বিশেষ চিহ্ন দিন, যেমন @ # $ ! %',
+  lockTitle:'ভল্ট লক করা', unlock:'আনলক', bioBtn:'👆 ফিঙ্গারপ্রিন্ট / ফেস', forgot:'পাসওয়ার্ড ভুলে গেছেন?', wrongPw:'ভুল পাসওয়ার্ড', waitSec:'অনেকবার ভুল হয়েছে। {0} সেকেন্ড পরে চেষ্টা করুন', lock5:'৫ বার ভুল হয়েছে। ৫ মিনিট অপেক্ষা করুন', bioFail:'ফিঙ্গারপ্রিন্ট/ফেস ব্যর্থ, পাসওয়ার্ড দিন',
+  recTitle:'পাসওয়ার্ড রিসেট', ansPh:'উত্তর', reset:'রিসেট করুন', ansWrong:'উত্তর ঠিক হয়নি', pwChanged:'পাসওয়ার্ড বদলানো হয়েছে',
+  myVault:'আমার ভল্ট', tab_all:'সব', seg_note:'নোট', seg_photo:'ছবি', seg_file:'ফাইল', search:'🔍 খুঁজুন', empty:'কিছু নেই। নিচের + চাপ দিয়ে যোগ করুন।', noTitle:'(শিরোনাম নেই)',
+  bioBanner:'ফিঙ্গারপ্রিন্ট/ফেস দিয়ে খুলতে চান?', bioEnableBtn:'👆 চালু করুন',
+  mBackup:'⬇ ব্যাকআপ নামান', mTheme:'🎨 থিম', mTrash:'🗑 ট্র্যাশ', mLock:'🔒 এখনই লক', mLogout:'🚪 লগআউট',
+  setTitle:'⚙️ সেটিংস', secSecurity:'নিরাপত্তা', secData:'ডেটা', secApp:'অ্যাপ', secInfo:'তথ্য',
+  sChangePw:'🔑 পাসওয়ার্ড পরিবর্তন', sQ:'❓ সিকিউরিটি প্রশ্ন বদলান', bioOn:'👆 ফিঙ্গারপ্রিন্ট/ফেস যোগ করুন', bioOff:'❌ ফিঙ্গারপ্রিন্ট/ফেস বাতিল করুন', bioOffDone:'ফিঙ্গারপ্রিন্ট/ফেস বাতিল হয়েছে', bioOnDone:'ফিঙ্গারপ্রিন্ট/ফেস চালু হয়েছে', bioOnFail:'চালু হয়নি: {0}',
+  bioSimple:'এই ফোন/ব্রাউজারে সর্বোচ্চ-নিরাপদ মোড নেই।\n"সহজ মোড" চালু করবেন? (বায়োমেট্রিক লাগবে, কিন্তু চাবি ফোনের ব্রাউজার স্টোরেজে থাকবে)',
+  sLock:'⏱ অটো-লকের সময়', sSegs:'🗂 সেগমেন্ট', sLang:'🌐 ভাষা', sRestore:'⬆ ব্যাকআপ থেকে ফেরত আনুন', sWipe:'🧹 সব ডেটা মুছুন (পাসওয়ার্ড থাকবে)', sHelp:'🆘 সাহায্য', sAbout:'ℹ️ অ্যাবাউট',
+  chPwTitle:'পাসওয়ার্ড পরিবর্তন', curPwWrong:'বর্তমান পাসওয়ার্ড ভুল', chPwBtn:'পাসওয়ার্ড বদলান', chPwNote:'ডেটা আবার এনক্রিপ্ট করতে হয় না। সিকিউরিটি প্রশ্ন ও ফিঙ্গারপ্রিন্ট আগের মতোই থাকবে।',
+  chQTitle:'সিকিউরিটি প্রশ্ন বদলান', qChanged:'সিকিউরিটি প্রশ্ন বদলানো হয়েছে',
+  alTitle:'অটো-লকের সময়', alNote:'অ্যাপ ব্যাকগ্রাউন্ডে এতক্ষণ থাকলে নিজে লক হবে।', s30:'৩০ সেকেন্ড', m1:'১ মিনিট', m5:'৫ মিনিট', m15:'১৫ মিনিট',
+  langTitle:'ভাষা', langBn:'বাংলা', langEn:'English',
+  thTitle:'থিম', thMode:'ডার্ক / লাইট মোড', thAuto:'📱 ফোনের সেটিং অনুযায়ী', thLight:'☀️ লাইট', thDark:'🌙 ডার্ক', thFor:'কোন সেগমেন্টের থিম?', thColor:'রঙ', thCustomColor:'নিজের রঙ', thReset:'রঙ রিসেট', thImg:'🖼 গ্যালারি থেকে ব্যাকগ্রাউন্ড ছবি', thImgRm:'ছবি সরান', thNote:'থিম ও ছবি শুধু এই ফোনে থাকে, ক্লাউডে যায় না। নতুন ফোনে আবার বাছতে হবে।', thImgFail:'ছবি সেভ হয়নি (জায়গা কম?)',
+  sgTitle:'সেগমেন্ট', sgNew:'নতুন সেগমেন্টের নাম', sgAdd:'যোগ করুন', sgRename:'নতুন নাম', sgDel:'এই সেগমেন্ট মুছবেন? (ভেতরের জিনিস মুছবে না, "সব"-এ থাকবে)', sgBuiltin:'নোট, ছবি ও ফাইল স্থায়ী সেগমেন্ট।', sgNone:'নিজের কোনো সেগমেন্ট নেই',
+  edNew:'নতুন', edEdit:'এডিট', edTitle:'শিরোনাম', edCat:'ক্যাটাগরি (যেমন: ব্যাংক, আইডি)', edBody:'লেখা', edSeg:'সেগমেন্ট', edAuto:'(স্বয়ংক্রিয়)', edPin:'📌 উপরে পিন করুন', edFilePh:'ছবি/ফাইল (সর্বোচ্চ ৫ MB)', edOpen:'⬇ ফাইল খুলুন/নামান', big:'ফাইল ৫ MB এর বেশি হতে পারবে না', toTrash:'🗑 ট্র্যাশে পাঠান', trashed:'ট্র্যাশে পাঠানো হয়েছে',
+  copy:'📋 কপি', copied:'কপি হয়েছে (৩০ সেকেন্ড পর ক্লিপবোর্ড মুছবে)', copyFail:'কপি হয়নি',
+  gen:'🎲 পাসওয়ার্ড জেনারেটর', genLen:'দৈর্ঘ্য', genUp:'বড় হাতের অক্ষর', genLo:'ছোট হাতের অক্ষর', genDg:'সংখ্যা', genSy:'বিশেষ চিহ্ন', genNew:'🎲 নতুন', genUse:'ব্যবহার করুন', close:'বন্ধ',
+  trTitle:'ট্র্যাশ', trNote:'এখানকার জিনিস ৩০ দিন পর নিজে মুছে যাবে।', trEmpty:'ট্র্যাশ খালি', trRestore:'ফেরত আনুন', trDel:'চিরতরে মুছুন', trEmptyAll:'ট্র্যাশ খালি করুন', trConfirm:'চিরতরে মুছবেন?',
+  bkMaking:'ব্যাকআপ তৈরি হচ্ছে…', bkDone:'ব্যাকআপ ফাইল তৈরি হয়েছে (এনক্রিপ্টেড)', bkFail:'ব্যাকআপ ব্যর্থ: {0}',
+  rsTitle:'ব্যাকআপ থেকে ফেরত আনুন', rsWarn:'⚠️ এতে বর্তমান ভল্টের সব ডেটা মুছে ব্যাকআপের ডেটা বসবে। ফেরত আনার পর ব্যাকআপ নেওয়ার সময়ের মাস্টার পাসওয়ার্ড লাগবে।', rsPick:'ব্যাকআপ ফাইল বাছুন', rsBad:'এটি সঠিক ব্যাকআপ ফাইল নয়', rsConfirm:'বর্তমান সব ডেটা মুছে ব্যাকআপ বসানো হবে। নিশ্চিত?', rsBtn:'ফেরত আনুন', rsOk:'ফেরত আনা হয়েছে। ব্যাকআপের পাসওয়ার্ড দিয়ে খুলুন',
+  wpTitle:'সব ডেটা মুছুন', wpWarn:'⚠️ আপনার সব নোট, ছবি, ফাইল ও ট্র্যাশ চিরতরে মুছবে। মাস্টার পাসওয়ার্ড, সিকিউরিটি প্রশ্ন ও ফিঙ্গারপ্রিন্ট থাকবে। আগে ব্যাকআপ নিয়ে রাখুন।', wpBtn:'সব ডেটা মুছুন', wpConfirm:'শেষবার জিজ্ঞাসা: সব ডেটা মুছবেন?', wpPw:'মাস্টার পাসওয়ার্ড', wpOk:'সব ডেটা মুছে ফেলা হয়েছে',
+  abTitle:'অ্যাবাউট', abText:'আপনার ব্যক্তিগত গোপন তথ্যের ভল্ট। শুধু আপনার জন্য।', abVer:'ভার্সন {0}', abLogin:'লগইন: {0}',
+  hpTitle:'সাহায্য', hpCheck:'🔍 সমস্যা পরীক্ষা করুন', hpFaq:'সাধারণ সমস্যা ও সমাধান',
+  ck_net:'ইন্টারনেট', ck_crypto:'এনক্রিপশন সুবিধা', ck_login:'Google লগইন', ck_db:'ডেটাবেসে যোগাযোগ', ck_bio:'ফিঙ্গারপ্রিন্ট/ফেস সাপোর্ট', ck_ls:'ফোনের স্টোরেজ',
+  faq1q:'পাসওয়ার্ড ভুলে গেছি', faq1a:'লক স্ক্রিনে "পাসওয়ার্ড ভুলে গেছেন?" চাপুন। ৩টি সিকিউরিটি প্রশ্নের ঠিক উত্তর দিলে নতুন পাসওয়ার্ড সেট করা যাবে। উত্তরও ভুলে গেলে ডেটা ফেরানো সম্ভব নয়।',
+  faq2q:'ফিঙ্গারপ্রিন্ট/ফেস কাজ করছে না', faq2a:'পাসওয়ার্ড দিয়ে ঢুকুন। তারপর সেটিংস থেকে বাতিল করে আবার যোগ করুন। ফোনে ফিঙ্গারপ্রিন্ট ও স্ক্রিন লক সেট করা আছে কি না দেখুন। ফোনের ফেস আনলক ব্রাউজারে কাজ নাও করতে পারে।',
+  faq3q:'নতুন ফোনে ডেটা ফেরত আনব কীভাবে', faq3a:'Chrome-এ অ্যাপের লিংক খুলে একই Gmail দিয়ে লগইন করুন, মাস্টার পাসওয়ার্ড দিন। থিমের ছবি ও রঙ আবার বাছতে হবে, ফিঙ্গারপ্রিন্টও আবার চালু করতে হবে।',
+  faq4q:'লগইন হচ্ছে না', faq4a:'ইন্টারনেট আছে কি দেখুন। Chrome-এ পপআপ বন্ধ থাকলে অনুমতি দিন। "সমস্যা পরীক্ষা করুন" চাপুন। তবু না হলে Chrome-এর সাইট ডেটা মুছে আবার চেষ্টা করুন (লোকাল ফিঙ্গারপ্রিন্ট তথ্য মুছবে, ক্লাউড ডেটা না)।',
+  faq5q:'ডেটা দেখাচ্ছে না', faq5a:'পেজ নিচে টেনে রিফ্রেশ করুন বা অ্যাপ বন্ধ করে খুলুন। "সমস্যা পরীক্ষা করুন" চাপুন। আপনি ব্যাকআপ থেকেও ফেরত আনতে পারেন।',
+  faq6q:'ফাইল আপলোড হচ্ছে না', faq6a:'ফাইল সর্বোচ্চ ৫ MB। বড় ছবি হলে ছোট করে নিন। ইন্টারনেট ঠিক আছে কি না দেখুন।',
+  faq7q:'ব্যাকআপ কীভাবে নেব ও রাখব', faq7a:'⋮ মেনু থেকে "ব্যাকআপ নামান"। শেয়ার মেনু এলে Drive বা নিজের Gmail বেছে নিন। ফাইলটা এনক্রিপ্টেড, কিন্তু নিরাপদ জায়গায় রাখুন। মাসে একবার ব্যাকআপ নেওয়া ভালো।'
+},
+en: {
+  tagline:'Your private data, protected with your Gmail', loginBtn:'Sign in with Google', loginFail:'Login failed: {0}',
+  loading:'Loading…', logout:'Log out', dbErr:'Database problem: {0}', wait:'Please wait…', failed:'Failed: {0}', back:'← Back', save:'Save', saved:'Saved', cancel:'Cancel', yes:'Yes', no:'No', done:'Done',
+  setupTitle:'Vault setup', masterPw:'Master password', masterNote:'If you forget it, your data can only be recovered with the security questions.',
+  pwPh:'Password (8+, A-Z, a-z, 0-9, @#$!)', pwAgain:'Repeat password', newPwPh:'New password (8+, A-Z, a-z, 0-9, @#$!)', newPwAgain:'Repeat new password', curPw:'Current master password',
+  secQs:'3 security questions', secNote:'Use answers nobody else can guess. Upper/lower case does not matter.', qn:'Question {0}', an:'Answer {0}', newQn:'New question {0}',
+  createVault:'Create vault', pwMismatch:'Passwords do not match', needQA:'Enter all 3 questions and answers',
+  pe8:'Password must be at least 8 characters', peU:'Add at least 1 uppercase letter (A-Z)', peL:'Add at least 1 lowercase letter (a-z)', peD:'Add at least 1 number (0-9)', peS:'Add at least 1 special character, e.g. @ # $ ! %',
+  lockTitle:'Vault locked', unlock:'Unlock', bioBtn:'👆 Fingerprint / Face', forgot:'Forgot password?', wrongPw:'Wrong password', waitSec:'Too many wrong attempts. Try again in {0} seconds', lock5:'5 wrong attempts. Wait 5 minutes', bioFail:'Fingerprint/Face failed, enter your password',
+  recTitle:'Reset password', ansPh:'Answer', reset:'Reset', ansWrong:'Answers are not correct', pwChanged:'Password changed',
+  myVault:'My Vault', tab_all:'All', seg_note:'Notes', seg_photo:'Photos', seg_file:'Files', search:'🔍 Search', empty:'Nothing here. Tap + below to add.', noTitle:'(no title)',
+  bioBanner:'Want to unlock with fingerprint/face?', bioEnableBtn:'👆 Turn on',
+  mBackup:'⬇ Download backup', mTheme:'🎨 Theme', mTrash:'🗑 Trash', mLock:'🔒 Lock now', mLogout:'🚪 Log out',
+  setTitle:'⚙️ Settings', secSecurity:'Security', secData:'Data', secApp:'App', secInfo:'Info',
+  sChangePw:'🔑 Change password', sQ:'❓ Change security questions', bioOn:'👆 Add fingerprint/face', bioOff:'❌ Remove fingerprint/face', bioOffDone:'Fingerprint/face removed', bioOnDone:'Fingerprint/face enabled', bioOnFail:'Could not enable: {0}',
+  bioSimple:'This phone/browser has no highest-security mode.\nTurn on "simple mode"? (Biometric is required, but the key is kept in the browser storage of this phone)',
+  sLock:'⏱ Auto-lock time', sSegs:'🗂 Segments', sLang:'🌐 Language', sRestore:'⬆ Restore from backup', sWipe:'🧹 Erase all data (password stays)', sHelp:'🆘 Help', sAbout:'ℹ️ About',
+  chPwTitle:'Change password', curPwWrong:'Current password is wrong', chPwBtn:'Change password', chPwNote:'Your data is not re-encrypted. Security questions and fingerprint stay as they are.',
+  chQTitle:'Change security questions', qChanged:'Security questions updated',
+  alTitle:'Auto-lock time', alNote:'The app locks itself after being in the background this long.', s30:'30 seconds', m1:'1 minute', m5:'5 minutes', m15:'15 minutes',
+  langTitle:'Language', langBn:'বাংলা', langEn:'English',
+  thTitle:'Theme', thMode:'Dark / Light mode', thAuto:'📱 Follow phone setting', thLight:'☀️ Light', thDark:'🌙 Dark', thFor:'Theme for which segment?', thColor:'Color', thCustomColor:'Custom color', thReset:'Reset color', thImg:'🖼 Background image from gallery', thImgRm:'Remove image', thNote:'Theme and image stay on this phone only, not in the cloud. Pick again on a new phone.', thImgFail:'Could not save image (low space?)',
+  sgTitle:'Segments', sgNew:'New segment name', sgAdd:'Add', sgRename:'New name', sgDel:'Delete this segment? (Items are not deleted; they stay under "All")', sgBuiltin:'Notes, Photos and Files are permanent segments.', sgNone:'No custom segments yet',
+  edNew:'New', edEdit:'Edit', edTitle:'Title', edCat:'Category (e.g. Bank, ID)', edBody:'Text', edSeg:'Segment', edAuto:'(automatic)', edPin:'📌 Pin to top', edFilePh:'Photo/file (max 5 MB)', edOpen:'⬇ Open/download file', big:'File cannot be larger than 5 MB', toTrash:'🗑 Move to trash', trashed:'Moved to trash',
+  copy:'📋 Copy', copied:'Copied (clipboard clears in 30 seconds)', copyFail:'Could not copy',
+  gen:'🎲 Password generator', genLen:'Length', genUp:'Uppercase', genLo:'Lowercase', genDg:'Numbers', genSy:'Special characters', genNew:'🎲 New', genUse:'Use it', close:'Close',
+  trTitle:'Trash', trNote:'Items here are deleted automatically after 30 days.', trEmpty:'Trash is empty', trRestore:'Restore', trDel:'Delete forever', trEmptyAll:'Empty trash', trConfirm:'Delete forever?',
+  bkMaking:'Creating backup…', bkDone:'Backup file created (encrypted)', bkFail:'Backup failed: {0}',
+  rsTitle:'Restore from backup', rsWarn:'⚠️ This erases everything in the current vault and puts the backup data in. After restoring you need the master password from when the backup was made.', rsPick:'Choose a backup file', rsBad:'This is not a valid backup file', rsConfirm:'All current data will be erased and replaced by the backup. Sure?', rsBtn:'Restore', rsOk:'Restored. Unlock with the backup password',
+  wpTitle:'Erase all data', wpWarn:'⚠️ All your notes, photos, files and trash will be erased forever. Master password, security questions and fingerprint stay. Take a backup first.', wpBtn:'Erase all data', wpConfirm:'Last check: erase all data?', wpPw:'Master password', wpOk:'All data erased',
+  abTitle:'About', abText:'Your personal vault for private information. For you only.', abVer:'Version {0}', abLogin:'Signed in: {0}',
+  hpTitle:'Help', hpCheck:'🔍 Check for problems', hpFaq:'Common problems and fixes',
+  ck_net:'Internet', ck_crypto:'Encryption support', ck_login:'Google sign-in', ck_db:'Database connection', ck_bio:'Fingerprint/Face support', ck_ls:'Phone storage',
+  faq1q:'I forgot my password', faq1a:'Tap "Forgot password?" on the lock screen. If you answer all 3 security questions correctly you can set a new password. If you forget the answers too, the data cannot be recovered.',
+  faq2q:'Fingerprint/Face does not work', faq2a:'Unlock with your password, then remove it in Settings and add it again. Make sure your phone has a fingerprint and screen lock set. Some phone face unlocks do not work in the browser.',
+  faq3q:'How do I get my data on a new phone', faq3a:'Open the app link in Chrome, sign in with the same Gmail and enter your master password. Theme images and colors must be picked again, and fingerprint turned on again.',
+  faq4q:'I cannot sign in', faq4a:'Check your internet. Allow popups in Chrome. Tap "Check for problems". If it still fails, clear Chrome site data and try again (this removes only local fingerprint info, not cloud data).',
+  faq5q:'My data is not showing', faq5a:'Pull down to refresh or close and reopen the app. Tap "Check for problems". You can also restore from a backup.',
+  faq6q:'File upload fails', faq6a:'Files can be at most 5 MB. Shrink large photos. Check your internet.',
+  faq7q:'How do I make and keep a backup', faq7a:'Use ⋮ menu → "Download backup". When the share menu appears pick Drive or your own Gmail. The file is encrypted, but keep it somewhere safe. A monthly backup is a good habit.'
+}};
+let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
+const t = (k, ...a) => { let s = I[lang][k] ?? I.bn[k] ?? k; a.forEach((v,i) => s = s.replace('{'+i+'}', v)); return s; };
+document.documentElement.lang = lang;
+
+// ================= সাহায্যকারী =================
 const root = document.getElementById('app');
 const enc = new TextEncoder(), dec = new TextDecoder();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -70,9 +176,21 @@ const b64 = u8 => { let s=''; for (let i=0;i<u8.length;i+=0x8000) s+=String.from
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const $ = s => root.querySelector(s);
 let toastT;
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500);}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3500);}
+const pwf = (id, ph) => `<div class="pwr"><input id="${id}" type="password" placeholder="${esc(ph)}" autocomplete="off"><button type="button" class="eye" data-f="${id}">👁</button></div>`;
+function setHTML(html){
+  root.onclick = null; root.innerHTML = html;
+  root.querySelectorAll('.eye').forEach(b => b.onclick = () => {
+    const i = root.querySelector('#' + b.dataset.f); i.type = i.type === 'password' ? 'text' : 'password';
+    b.textContent = i.type === 'password' ? '👁' : '🙈';
+  });
+}
+const screen = (title, body, backFn) => { setHTML(`<div class="wrap"><div class="bar"><h2>${title}</h2><button class="link" id="back">${t('back')}</button></div>${body}</div>`); $('#back').onclick = backFn || viewHome; };
+const langBtn = () => `<button class="link" id="lg">${lang === 'bn' ? 'English' : 'বাংলা'}</button>`;
+const bindLang = () => { const b = $('#lg'); if (b) b.onclick = () => { setLang(lang === 'bn' ? 'en' : 'bn'); render(); }; };
+function setLang(l){ lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l; }
 
-// ---------- এনক্রিপশন (সব ফোনেই হয়) ----------
+// ================= এনক্রিপশন (সব ফোনেই) =================
 async function derive(secret, salt){
   const k = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:200000, hash:'SHA-256'}, k,
@@ -89,31 +207,98 @@ async function decr(s, key){
   return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:all.slice(0,12)}, key, all.slice(12)));
 }
 const aesFromRaw = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt','decrypt']);
+const norm = a => a.map(x => x.trim().toLowerCase()).join('|');
 function pwError(p){
-  if (p.length < 8) return 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষর হতে হবে';
-  if (!/[A-Z]/.test(p)) return 'কমপক্ষে ১টি বড় হাতের ইংরেজি অক্ষর (A-Z) দিন';
-  if (!/[a-z]/.test(p)) return 'কমপক্ষে ১টি ছোট হাতের ইংরেজি অক্ষর (a-z) দিন';
-  if (!/[0-9]/.test(p)) return 'কমপক্ষে ১টি সংখ্যা (0-9) দিন';
+  if (p.length < 8) return t('pe8');
+  if (!/[A-Z]/.test(p)) return t('peU');
+  if (!/[a-z]/.test(p)) return t('peL');
+  if (!/[0-9]/.test(p)) return t('peD');
+  if (!/[^A-Za-z0-9]/.test(p)) return t('peS');
   return '';
 }
-const norm = a => a.map(x => x.trim().toLowerCase()).join('|');
 
-// ---------- অবস্থা ----------
-let user = null, authReady = false, meta = undefined; // undefined = লোড হচ্ছে, null = সেটআপ হয়নি
+// ================= র‍্যান্ডম পাসওয়ার্ড ও কপি =================
+function randInt(n){ const lim = Math.floor(4294967296 / n) * n; const a = new Uint32Array(1); do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+function genPassword(len, o){
+  const sets = [];
+  if (o.up) sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
+  if (o.lo) sets.push('abcdefghijkmnopqrstuvwxyz');
+  if (o.dg) sets.push('23456789');
+  if (o.sy) sets.push('!@#$%^&*?-_+=');
+  if (!sets.length) sets.push('abcdefghijkmnopqrstuvwxyz');
+  const all = sets.join(''), out = sets.map(s => s[randInt(s.length)]);
+  while (out.length < len) out.push(all[randInt(all.length)]);
+  for (let i = out.length - 1; i > 0; i--) { const j = randInt(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+  return out.join('');
+}
+let clipT;
+async function copyText(s){
+  try {
+    await navigator.clipboard.writeText(s); toast(t('copied'));
+    clearTimeout(clipT); clipT = setTimeout(() => navigator.clipboard.writeText('').catch(()=>{}), 30000);
+  } catch { toast(t('copyFail')); }
+}
+function openGen(cb){
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="dlg"><h3>${t('gen')}</h3><input id="gp" readonly style="font-family:monospace">
+  <div>${t('genLen')}: <b id="gl">16</b></div><input id="gr" type="range" min="8" max="32" value="16">
+  <label><input type="checkbox" id="g1" checked>${t('genUp')}</label><br><br>
+  <label><input type="checkbox" id="g2" checked>${t('genLo')}</label><br><br>
+  <label><input type="checkbox" id="g3" checked>${t('genDg')}</label><br><br>
+  <label><input type="checkbox" id="g4" checked>${t('genSy')}</label>
+  <div class="row" style="margin-top:12px"><button id="gn" class="sec">${t('genNew')}</button><button id="gc" class="sec">${t('copy')}</button></div>
+  <button class="full" id="gu">${t('genUse')}</button><button class="link full" id="gx">${t('close')}</button></div>`;
+  document.body.appendChild(ov);
+  const q = s => ov.querySelector(s);
+  const make = () => { q('#gl').textContent = q('#gr').value; q('#gp').value = genPassword(+q('#gr').value, {up:q('#g1').checked, lo:q('#g2').checked, dg:q('#g3').checked, sy:q('#g4').checked}); };
+  ['#gr','#g1','#g2','#g3','#g4'].forEach(s => q(s).oninput = make);
+  q('#gn').onclick = make; q('#gc').onclick = () => copyText(q('#gp').value);
+  q('#gu').onclick = () => { cb(q('#gp').value); ov.remove(); }; q('#gx').onclick = () => ov.remove();
+  make();
+}
+
+// ================= অবস্থা =================
+let user = null, authReady = false, meta = undefined;
 let dekRaw = null, dekKey = null;
-let items = [], query = '', cat = '';
+let items = [], segs = [], query = '', cat = '', curSeg = 'all';
 let hiddenAt = null;
-const MAX_FILE = 5 * 1024 * 1024, CHUNK = 700000;
-const APP_VERSION = '1.1';
+const MAX_FILE = 5 * 1024 * 1024, CHUNK = 700000, TRASH_MS = 30 * 86400000;
+const BUILTIN = ['note','photo','file'];
 const lockMs = () => (parseInt(localStorage.getItem('lockSecs')) || 60) * 1000;
-function applyTheme(){ const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
-applyTheme();
-
 const metaRef = () => doc(db, 'users', user.uid);
 const itemsCol = () => collection(db, 'users', user.uid, 'items');
 const pad = i => 'c' + String(i).padStart(4, '0');
+const isImg = n => /\.(jpe?g|png|webp|gif|bmp)$/i.test(n || '');
+const allSegIds = () => [...BUILTIN, ...segs.map(s => s.id)];
+const segName = id => BUILTIN.includes(id) ? t('seg_' + id) : (segs.find(s => s.id === id)?.name || id);
+const segOf = it => (it.seg && allSegIds().includes(it.seg)) ? it.seg : (it.fileName ? (isImg(it.fileName) ? 'photo' : 'file') : 'note');
 
-function lockNow(){ dekRaw = null; dekKey = null; items = []; render(); }
+// ---------- থিম (শুধু এই ফোনে) ----------
+function applyMode(){ const m = localStorage.getItem('mode'); if (m) document.documentElement.dataset.mode = m; else delete document.documentElement.dataset.mode; }
+applyMode();
+const thKey = id => 'th_' + user.uid + '_' + id;
+const getTh = id => { try { return JSON.parse(localStorage.getItem(thKey(id)) || '{}'); } catch { return {}; } };
+const setTh = (id, o) => localStorage.setItem(thKey(id), JSON.stringify(o));
+function applyTheme(){
+  const bg = document.getElementById('bg'), st = document.documentElement.style;
+  const th = user && dekKey ? getTh(curSeg) : {};
+  if (th.c) st.setProperty('--pri', th.c); else st.removeProperty('--pri');
+  if (th.img) { bg.style.backgroundImage = `url(${th.img})`; bg.classList.add('has'); }
+  else { bg.style.backgroundImage = ''; bg.classList.remove('has'); }
+}
+function resizeImg(file, max = 1000){
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.65));
+    };
+    img.onerror = rej; img.src = u;
+  });
+}
+
+function lockNow(){ dekRaw = null; dekKey = null; items = []; segs = []; render(); }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
   else if (hiddenAt && dekKey && Date.now() - hiddenAt > lockMs()) lockNow();
@@ -123,12 +308,12 @@ onAuthStateChanged(auth, async u => {
   user = u; authReady = true; meta = undefined; dekRaw = dekKey = null; render();
   if (u) {
     try { const s = await getDoc(metaRef()); meta = s.exists() ? s.data() : null; }
-    catch (e) { toast('ডেটাবেস সমস্যা: ' + e.message); meta = undefined; }
+    catch (e) { toast(t('dbErr', e.message)); meta = undefined; }
     render();
   }
 });
 
-// ---------- ফিঙ্গারপ্রিন্ট (WebAuthn) ----------
+// ================= ফিঙ্গারপ্রিন্ট / ফেস (WebAuthn) =================
 const bioStore = () => localStorage.getItem('bio_' + user.uid);
 async function bioSupported(){
   try { return !!window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); }
@@ -151,36 +336,44 @@ async function enableBio(){
     }});
     const prf = asr.getClientExtensionResults().prf?.results?.first;
     let rec;
-    if (prf) {
-      rec = {id:b64(rawId), mode:'prf', w: await encr(dekRaw, await aesFromRaw(new Uint8Array(prf)))};
-    } else {
-      if (!confirm('এই ফোন/ব্রাউজারে সর্বোচ্চ-নিরাপদ ফিঙ্গারপ্রিন্ট মোড নেই।\n"সহজ মোড" চালু করবেন? (ফিঙ্গারপ্রিন্ট লাগবে, কিন্তু চাবি ফোনের ব্রাউজার স্টোরেজে থাকবে)')) return;
+    if (prf) rec = {id:b64(rawId), mode:'prf', w: await encr(dekRaw, await aesFromRaw(new Uint8Array(prf)))};
+    else {
+      if (!confirm(t('bioSimple'))) return false;
       rec = {id:b64(rawId), mode:'plain', w:b64(dekRaw)};
     }
     localStorage.setItem('bio_' + user.uid, JSON.stringify(rec));
-    toast('ফিঙ্গারপ্রিন্ট চালু হয়েছে'); render();
-  } catch (e) { toast('ফিঙ্গারপ্রিন্ট চালু হয়নি: ' + (e.message || e)); }
+    toast(t('bioOnDone')); return true;
+  } catch (e) { toast(t('bioOnFail', e.message || e)); return false; }
 }
 async function bioUnlock(){
   try {
     const rec = JSON.parse(bioStore());
     const asr = await navigator.credentials.get({publicKey:{
       challenge: rnd(32), allowCredentials:[{type:'public-key', id:unb64(rec.id)}],
-      userVerification:'required',
-      extensions: rec.mode === 'prf' ? {prf:{eval:{first:PRF_SALT}}} : {}
+      userVerification:'required', extensions: rec.mode === 'prf' ? {prf:{eval:{first:PRF_SALT}}} : {}
     }});
     let raw;
     if (rec.mode === 'prf') {
       const prf = asr.getClientExtensionResults().prf?.results?.first;
-      if (!prf) throw new Error('prf নেই');
+      if (!prf) throw new Error('prf');
       raw = await decr(rec.w, await aesFromRaw(new Uint8Array(prf)));
     } else raw = unb64(rec.w);
     dekRaw = raw; dekKey = await aesFromRaw(raw);
-    await loadItems(); render();
-  } catch (e) { toast('ফিঙ্গারপ্রিন্ট ব্যর্থ, পাসওয়ার্ড দিন'); }
+    await afterUnlock();
+  } catch (e) { toast(t('bioFail')); }
 }
 
-// ---------- ডেটা ----------
+// ================= ডেটা =================
+async function loadSegs(){
+  segs = [];
+  if (meta?.segs) { try { segs = JSON.parse(dec.decode(await decr(meta.segs, dekKey))); } catch {} }
+}
+async function saveSegs(){
+  const e = await encr(enc.encode(JSON.stringify(segs)), dekKey);
+  await updateDoc(metaRef(), {segs: e}); meta = {...meta, segs: e};
+}
+async function afterUnlock(){ await loadSegs(); await loadItems(); curSeg = 'all'; render(); }
+
 async function loadItems(){
   const snap = await getDocs(itemsCol());
   const list = [];
@@ -188,11 +381,13 @@ async function loadItems(){
     try {
       const j = JSON.parse(dec.decode(await decr(d.data().data, dekKey)));
       const ts = d.data().updated;
-      list.push({id:d.id, title:j.title||'', category:j.category||'', body:j.body||'',
-        fileName:j.fileName||null, chunks:d.data().chunks||0, updated: ts?.toMillis ? ts.toMillis() : Date.now()});
+      const it = {id:d.id, title:j.title||'', category:j.category||'', body:j.body||'', fileName:j.fileName||null,
+        seg:j.seg||'', pin:!!j.pin, del:j.del||null, chunks:d.data().chunks||0, updated: ts?.toMillis ? ts.toMillis() : Date.now()};
+      if (it.del && Date.now() - it.del > TRASH_MS) { await delChunks(it.id, it.chunks); await deleteDoc(d.ref); continue; }
+      list.push(it);
     } catch {}
   }
-  list.sort((a,b) => b.updated - a.updated);
+  list.sort((a,b) => (b.pin - a.pin) || (b.updated - a.updated));
   items = list;
 }
 async function loadFile(it){
@@ -200,9 +395,7 @@ async function loadFile(it){
   for (let i=0;i<it.chunks;i++) s += (await getDoc(doc(db,'users',user.uid,'items',it.id,'chunks',pad(i)))).data().d;
   return decr(s, dekKey);
 }
-async function delChunks(id, n){
-  for (let i=0;i<n;i++) await deleteDoc(doc(db,'users',user.uid,'items',id,'chunks',pad(i)));
-}
+async function delChunks(id, n){ for (let i=0;i<n;i++) await deleteDoc(doc(db,'users',user.uid,'items',id,'chunks',pad(i))); }
 async function saveItem(ex, f){
   const ref = ex ? doc(db,'users',user.uid,'items',ex.id) : doc(itemsCol());
   let chunks = ex?.chunks || 0, name = ex?.fileName || null;
@@ -215,89 +408,100 @@ async function saveItem(ex, f){
     }
     name = f.name;
   }
-  const payload = JSON.stringify({title:f.title, category:f.category, body:f.body, fileName:name});
+  const payload = JSON.stringify({title:f.title, category:f.category, body:f.body, fileName:name, seg:f.seg||'', pin:!!f.pin, del:f.del||null});
   await setDoc(ref, {data: await encr(enc.encode(payload), dekKey), chunks, updated: serverTimestamp()});
 }
+const fieldsOf = (it, over = {}) => ({title:it.title, category:it.category, body:it.body, seg:it.seg, pin:it.pin, del:it.del, ...over});
+async function wipeItems(){
+  const snap = await getDocs(itemsCol());
+  for (const d of snap.docs) { await delChunks(d.id, d.data().chunks || 0); await deleteDoc(d.ref); }
+}
+async function checkPw(pw){ try { await decr(meta.pwWrapped, await derive(pw, unb64(meta.pwSalt))); return true; } catch { return false; } }
+function logout(){ localStorage.removeItem('bio_' + user.uid); dekRaw = dekKey = null; signOut(auth); }
 
-// ---------- স্ক্রিন ----------
+// ================= স্ক্রিন =================
 function render(){
-  root.onclick = null;
-  if (!authReady) return root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
+  applyTheme();
+  if (!authReady) return setHTML(`<div class="center">${t('loading')}</div>`);
   if (!user) return viewLogin();
-  if (meta === undefined) return root.innerHTML = '<div class="center">লোড হচ্ছে…</div>';
+  if (meta === undefined) return setHTML(`<div class="center">${t('loading')}</div>`);
   if (meta === null) return viewSetup();
   if (!dekKey) return viewLock();
   viewHome();
 }
 
 function viewLogin(){
-  root.innerHTML = `<div class="wrap center"><div style="font-size:64px">🔐</div><h1>Secret Vault</h1>
-  <p class="mut">আপনার গোপন তথ্য, আপনার Gmail দিয়ে সুরক্ষিত</p>
-  <button class="full" id="go">Google দিয়ে লগইন</button></div>`;
+  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:8vh"><div style="font-size:64px">🔐</div><h1>Secret Vault</h1>
+  <p class="mut">${t('tagline')}</p><button class="full" id="go">${t('loginBtn')}</button></div></div>`);
+  bindLang();
   $('#go').onclick = async () => {
     try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (e) { toast('লগইন ব্যর্থ: ' + (e.code || e.message)); }
+    catch (e) { toast(t('loginFail', e.code || e.message)); }
   };
 }
 
-function logout(){ localStorage.removeItem('bio_' + user.uid); dekRaw = dekKey = null; signOut(auth); }
-
 function viewSetup(){
-  root.innerHTML = `<div class="wrap"><div class="bar"><h2>ভল্ট সেটআপ</h2><button class="link" id="out">লগআউট</button></div>
-  <b>মাস্টার পাসওয়ার্ড</b><div class="mut">ভুলে গেলে সিকিউরিটি প্রশ্ন ছাড়া ডেটা ফেরত পাওয়া যাবে না।</div>
-  <input id="pw" type="password" placeholder="পাসওয়ার্ড (৮+, বড়+ছোট অক্ষর, সংখ্যা)">
-  <input id="pw2" type="password" placeholder="আবার লিখুন">
-  <br><b>৩টি সিকিউরিটি প্রশ্ন</b>
-  <div class="mut">এমন উত্তর দিন যা অন্য কেউ অনুমান করতে পারবে না। বানান মনে রাখবেন (ছোট/বড় হাতের পার্থক্য নেই)।</div>
-  ${[1,2,3].map(i=>`<input id="q${i}" placeholder="প্রশ্ন ${i}"><input id="a${i}" placeholder="উত্তর ${i}">`).join('')}
-  <button class="full" id="go">ভল্ট তৈরি করুন</button></div>`;
-  $('#out').onclick = logout;
+  setHTML(`<div class="wrap"><div class="bar"><h2>${t('setupTitle')}</h2><div>${langBtn()}<button class="link" id="out">${t('logout')}</button></div></div>
+  <b>${t('masterPw')}</b><div class="mut">${t('masterNote')}</div>
+  ${pwf('pw', t('pwPh'))}${pwf('pw2', t('pwAgain'))}
+  <button class="sec full" id="gn">${t('gen')}</button>
+  <br><br><b>${t('secQs')}</b><div class="mut">${t('secNote')}</div>
+  ${[1,2,3].map(i=>`<input id="q${i}" placeholder="${t('qn',i)}"><input id="a${i}" placeholder="${t('an',i)}">`).join('')}
+  <button class="full" id="go">${t('createVault')}</button></div>`);
+  bindLang(); $('#out').onclick = logout;
+  $('#gn').onclick = () => openGen(p => { for (const id of ['pw','pw2']) { $('#'+id).value = p; $('#'+id).type = 'text'; } });
   $('#go').onclick = async () => {
     const pw = $('#pw').value;
     { const e = pwError(pw); if (e) return toast(e); }
-    if (pw !== $('#pw2').value) return toast('পাসওয়ার্ড মিলছে না');
+    if (pw !== $('#pw2').value) return toast(t('pwMismatch'));
     const qs = [1,2,3].map(i => $('#q'+i).value.trim()), as = [1,2,3].map(i => $('#a'+i).value);
-    if (qs.some(x=>!x) || as.some(x=>!x.trim())) return toast('৩টি প্রশ্ন ও উত্তর দিন');
-    $('#go').disabled = true; $('#go').textContent = 'অপেক্ষা করুন…';
+    if (qs.some(x=>!x) || as.some(x=>!x.trim())) return toast(t('needQA'));
+    $('#go').disabled = true; $('#go').textContent = t('wait');
     try {
       const raw = rnd(32), s1 = rnd(16), s2 = rnd(16);
       const m = {pwSalt:b64(s1), pwWrapped: await encr(raw, await derive(pw, s1)),
         ansSalt:b64(s2), ansWrapped: await encr(raw, await derive(norm(as), s2)), questions: qs};
       await setDoc(metaRef(), m);
-      meta = m; dekRaw = raw; dekKey = await aesFromRaw(raw); items = []; render();
-    } catch (e) { toast('ব্যর্থ: ' + e.message); render(); }
+      meta = m; dekRaw = raw; dekKey = await aesFromRaw(raw); items = []; segs = []; curSeg = 'all'; render();
+    } catch (e) { toast(t('failed', e.message)); render(); }
   };
 }
 
 async function viewLock(){
   const hasBio = !!bioStore();
-  root.innerHTML = `<div class="wrap center"><div style="font-size:56px">🔒</div><h2>ভল্ট লক করা</h2>
-  <input id="pw" type="password" placeholder="মাস্টার পাসওয়ার্ড">
-  <button class="full" id="go">আনলক</button>
-  ${hasBio ? '<button class="sec full" id="bio">👆 ফিঙ্গারপ্রিন্ট</button>' : ''}
-  <button class="link" id="forgot">পাসওয়ার্ড ভুলে গেছেন?</button>
-  <button class="link" id="out">লগআউট</button></div>`;
+  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:8vh"><div style="font-size:56px">🔒</div><h2>${t('lockTitle')}</h2>
+  ${pwf('pw', t('masterPw'))}
+  <button class="full" id="go">${t('unlock')}</button>
+  ${hasBio ? `<button class="sec full" id="bio">${t('bioBtn')}</button>` : ''}
+  <button class="link" id="forgot">${t('forgot')}</button>
+  <button class="link" id="out">${t('logout')}</button></div></div>`);
+  bindLang();
   const go = async () => {
+    const lu = parseInt(localStorage.getItem('lockUntil') || '0');
+    if (Date.now() < lu) return toast(t('waitSec', Math.ceil((lu - Date.now()) / 1000)));
     $('#go').disabled = true;
     try {
       const raw = await decr(meta.pwWrapped, await derive($('#pw').value, unb64(meta.pwSalt)));
-      dekRaw = raw; dekKey = await aesFromRaw(raw);
-      await loadItems(); render();
-    } catch { toast('ভুল পাসওয়ার্ড'); const b=$('#go'); if(b) b.disabled=false; }
+      localStorage.removeItem('fails'); localStorage.removeItem('lockUntil');
+      dekRaw = raw; dekKey = await aesFromRaw(raw); await afterUnlock();
+    } catch {
+      let n = (parseInt(localStorage.getItem('fails')) || 0) + 1;
+      if (n >= 5) { localStorage.setItem('lockUntil', String(Date.now() + 300000)); n = 0; toast(t('lock5')); }
+      else toast(t('wrongPw'));
+      localStorage.setItem('fails', String(n));
+      const b = $('#go'); if (b) b.disabled = false;
+    }
   };
   $('#go').onclick = go;
   $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
-  $('#forgot').onclick = viewRecover;
-  $('#out').onclick = logout;
+  $('#forgot').onclick = viewRecover; $('#out').onclick = logout;
   if (hasBio) { $('#bio').onclick = bioUnlock; bioUnlock(); }
 }
 
 function viewRecover(){
-  root.innerHTML = `<div class="wrap"><div class="bar"><h2>পাসওয়ার্ড রিসেট</h2><button class="link" id="back">← ফিরুন</button></div>
-  ${meta.questions.map((q,i)=>`<div>${esc(q)}</div><input id="a${i}" placeholder="উত্তর">`).join('')}
-  <input id="np" type="password" placeholder="নতুন পাসওয়ার্ড (৮+, বড়+ছোট অক্ষর, সংখ্যা)">
-  <button class="full" id="go">রিসেট করুন</button></div>`;
-  $('#back').onclick = render;
+  screen(t('recTitle'), `${meta.questions.map((q,i)=>`<div>${esc(q)}</div><input id="a${i}" placeholder="${t('ansPh')}">`).join('')}
+  ${pwf('np', t('newPwPh'))}<button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('reset')}</button>`, render);
+  $('#gn').onclick = () => openGen(p => { $('#np').value = p; $('#np').type = 'text'; });
   $('#go').onclick = async () => {
     const np = $('#np').value;
     { const e = pwError(np); if (e) return toast(e); }
@@ -309,139 +513,224 @@ function viewRecover(){
       const upd = {pwSalt:b64(s1), pwWrapped: await encr(raw, await derive(np, s1))};
       await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
       dekRaw = raw; dekKey = await aesFromRaw(raw);
-      await loadItems(); toast('পাসওয়ার্ড বদলানো হয়েছে'); render();
-    } catch { toast('উত্তর ঠিক হয়নি'); const b=$('#go'); if(b) b.disabled=false; }
+      toast(t('pwChanged')); await afterUnlock();
+    } catch { toast(t('ansWrong')); const b = $('#go'); if (b) b.disabled = false; }
   };
 }
 
 async function viewHome(){
-  const cats = [...new Set(items.map(i=>i.category).filter(Boolean))];
-  const q = query.toLowerCase();
-  const shown = items.filter(i => (!cat || i.category === cat) &&
-    (!q || i.title.toLowerCase().includes(q) || i.body.toLowerCase().includes(q)));
-  const canBio = await bioSupported(), bioOn = !!bioStore();
   if (!dekKey) return;
-  const needBio = canBio && !bioOn;
-  root.innerHTML = `<div class="wrap"><div class="bar"><h2>আমার ভল্ট</h2>
-    <button class="link" id="menu" style="font-size:28px;padding:0 12px">⋮</button></div>
+  const q = query.toLowerCase();
+  const live = items.filter(i => !i.del);
+  const cats = [...new Set(live.map(i => i.category).filter(Boolean))];
+  const shown = live.filter(i => (curSeg === 'all' || segOf(i) === curSeg) && (!cat || i.category === cat) &&
+    (!q || i.title.toLowerCase().includes(q) || i.body.toLowerCase().includes(q)));
+  const needBio = !bioStore() && await bioSupported();
+  if (!dekKey) return;
+  setHTML(`<div class="wrap"><div class="bar"><h2>${t('myVault')}</h2>
+    <div><button class="link" id="set" style="font-size:22px;padding:4px 8px">⚙️</button><button class="link" id="menu" style="font-size:28px;padding:0 10px">⋮</button></div></div>
   <div class="menu" id="mn" style="display:none">
-    <h4>নিরাপত্তা</h4>
-    <button data-a="pw">🔑 পাসওয়ার্ড পরিবর্তন</button>
-    ${canBio && !bioOn ? '<button data-a="bioOn">👆 ফিঙ্গারপ্রিন্ট যোগ করুন</button>' : ''}
-    ${bioOn ? '<button data-a="bioOff">❌ ফিঙ্গারপ্রিন্ট বাতিল করুন</button>' : ''}
-    <button data-a="sq">❓ সিকিউরিটি প্রশ্ন বদলান</button>
-    <button data-a="al">⏱ অটো-লকের সময়</button>
-    <h4>ডেটা</h4>
-    <button data-a="bk">⬇ ব্যাকআপ নামান</button>
-    <button data-a="rs">⬆ ব্যাকআপ থেকে ফেরত আনুন</button>
-    <button data-a="da">🗑 সব ডেটা মুছে ফেলুন</button>
-    <h4>চেহারা</h4>
-    <button data-a="th">🌓 ডার্ক / লাইট মোড</button>
-    <h4>অ্যাকাউন্ট</h4>
     <div class="em">👤 ${esc(user.email)}</div>
-    <button data-a="lk">🔒 এখনই লক করুন</button>
-    <button data-a="lo">🚪 লগআউট</button>
-    <h4>তথ্য</h4>
-    <button data-a="ab">ℹ️ অ্যাবাউট</button>
-    <button data-a="hw">📘 কীভাবে কাজ করে</button>
-    <button data-a="hp">🆘 সাহায্য</button>
+    <button data-a="bk">${t('mBackup')}</button><button data-a="th">${t('mTheme')}</button><button data-a="tr">${t('mTrash')}</button>
+    <button data-a="lk">${t('mLock')}</button><button data-a="lo">${t('mLogout')}</button>
   </div>
-  ${needBio ? '<div class="banner">ফিঙ্গারপ্রিন্ট দিয়ে খুলতে চান?<br><button id="bio" style="margin-top:8px">👆 ফিঙ্গারপ্রিন্ট চালু করুন</button></div>' : ''}
-  <input id="s" placeholder="🔍 খুঁজুন" value="${esc(query)}">
-  ${cats.length ? `<div class="row" style="margin-bottom:6px">${['',...cats].map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${c?esc(c):'সব'}</button>`).join('')}</div>` : ''}
-  ${shown.length ? shown.map(i=>`<div class="item" data-id="${i.id}"><b>${esc(i.title)||'(শিরোনাম নেই)'}</b>
+  ${needBio ? `<div class="banner">${t('bioBanner')}<br><button id="bio" style="margin-top:8px">${t('bioEnableBtn')}</button></div>` : ''}
+  <div class="tabs">${['all', ...allSegIds()].map(id => `<button class="chip ${curSeg===id?'on':''}" data-s="${esc(id)}">${id==='all'?t('tab_all'):esc(segName(id))}</button>`).join('')}<button class="chip" id="addseg">➕</button></div>
+  <input id="s" placeholder="${t('search')}" value="${esc(query)}">
+  ${cats.length ? `<div class="row" style="margin-bottom:6px">${['',...cats].map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${c?esc(c):t('tab_all')}</button>`).join('')}</div>` : ''}
+  ${shown.length ? shown.map(i=>`<div class="item" data-id="${i.id}"><b>${i.pin?'📌 ':''}${esc(i.title)||t('noTitle')}</b>
     <small>${i.fileName?'📎 '+esc(i.fileName)+' ':''}${esc(i.category)}</small></div>`).join('')
-    : '<p class="mut center" style="padding-top:60px">কিছু নেই। নিচের + চাপ দিয়ে যোগ করুন।</p>'}
-  <button class="fab" id="add">+</button></div>`;
+    : `<p class="mut center" style="padding-top:60px">${t('empty')}</p>`}
+  <button class="fab" id="add">+</button></div>`);
   const mn = $('#mn');
   $('#menu').onclick = e => { e.stopPropagation(); mn.style.display = mn.style.display === 'none' ? 'block' : 'none'; };
   mn.onclick = e => e.stopPropagation();
   root.onclick = () => { mn.style.display = 'none'; };
-  const acts = {
-    pw: viewChangePw, sq: viewChangeQ, al: viewAutoLock, bk: exportBackup, rs: viewRestore, da: viewDeleteAll,
-    th: viewTheme, lk: lockNow, lo: logout, ab: () => viewInfo('ab'), hw: () => viewInfo('hw'), hp: () => viewInfo('hp'),
-    bioOn: async () => { await enableBio(); viewHome(); },
-    bioOff: () => { localStorage.removeItem('bio_' + user.uid); toast('ফিঙ্গারপ্রিন্ট বাতিল হয়েছে'); viewHome(); }
-  };
+  const acts = {bk: exportBackup, th: () => viewTheme(), tr: viewTrash, lk: lockNow, lo: logout};
   mn.querySelectorAll('button').forEach(b => b.onclick = () => { mn.style.display = 'none'; acts[b.dataset.a](); });
+  $('#set').onclick = viewSettings;
   if (needBio) $('#bio').onclick = async () => { await enableBio(); viewHome(); };
-  const sIn = $('#s'); sIn.oninput = () => { query = sIn.value; const p = sIn.selectionStart; viewHome().then(()=>{const n=$('#s'); n.focus(); n.setSelectionRange(p,p);}); };
-  root.querySelectorAll('.chip').forEach(b => b.onclick = () => { cat = b.dataset.c; viewHome(); });
-  root.querySelectorAll('.item').forEach(e => e.onclick = () => viewEdit(items.find(i=>i.id===e.dataset.id)));
+  root.querySelectorAll('.tabs [data-s]').forEach(b => b.onclick = () => { curSeg = b.dataset.s; cat = ''; applyTheme(); viewHome(); });
+  $('#addseg').onclick = viewSegs;
+  const sIn = $('#s'); sIn.oninput = () => { query = sIn.value; const p = sIn.selectionStart; viewHome().then(()=>{const n=$('#s'); if(n){n.focus(); n.setSelectionRange(p,p);}}); };
+  root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; viewHome(); });
+  root.querySelectorAll('.item').forEach(e => e.onclick = () => viewEdit(items.find(i => i.id === e.dataset.id)));
   $('#add').onclick = () => viewEdit(null);
 }
 
-// ---------- মেনুর অপশনগুলো ----------
-const screen = (title, body) => { root.onclick = null; root.innerHTML = `<div class="wrap"><div class="bar"><h2>${title}</h2><button class="link" id="back">← ফিরুন</button></div>${body}</div>`; $('#back').onclick = viewHome; };
-async function checkPw(pw){ try { await decr(meta.pwWrapped, await derive(pw, unb64(meta.pwSalt))); return true; } catch { return false; } }
+// ---------- সেটিংস ----------
+async function viewSettings(){
+  const bioOn = !!bioStore(), canBio = await bioSupported();
+  if (!dekKey) return;
+  screen(t('setTitle'), `<div class="mut">👤 ${esc(user.email)}</div>
+  <h4 class="sh">${t('secSecurity')}</h4>
+  <button class="sec opt" data-a="pw">${t('sChangePw')}</button>
+  <button class="sec opt" data-a="sq">${t('sQ')}</button>
+  ${canBio ? (bioOn ? `<button class="sec opt" data-a="bo">${t('bioOff')}</button>` : `<button class="sec opt" data-a="bn">${t('bioOn')}</button>`) : ''}
+  <button class="sec opt" data-a="al">${t('sLock')}</button>
+  <h4 class="sh">${t('secData')}</h4>
+  <button class="sec opt" data-a="rs">${t('sRestore')}</button>
+  <button class="sec opt" data-a="wp">${t('sWipe')}</button>
+  <h4 class="sh">${t('secApp')}</h4>
+  <button class="sec opt" data-a="sg">${t('sSegs')}</button>
+  <button class="sec opt" data-a="lg">${t('sLang')}</button>
+  <h4 class="sh">${t('secInfo')}</h4>
+  <button class="sec opt" data-a="hp">${t('sHelp')}</button>
+  <button class="sec opt" data-a="ab">${t('sAbout')}</button>`);
+  const acts = {pw: viewChangePw, sq: viewChangeQ, al: viewAutoLock, rs: viewRestore, wp: viewWipe, sg: viewSegs, lg: viewLang, hp: viewHelp, ab: viewAbout,
+    bn: async () => { await enableBio(); viewSettings(); },
+    bo: () => { localStorage.removeItem('bio_' + user.uid); toast(t('bioOffDone')); viewSettings(); }};
+  root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => acts[b.dataset.a]());
+}
+
+function viewChangePw(){
+  screen(t('chPwTitle'), `${pwf('op', t('curPw'))}${pwf('np', t('newPwPh'))}${pwf('np2', t('newPwAgain'))}
+  <button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('chPwBtn')}</button><p class="mut">${t('chPwNote')}</p>`, viewSettings);
+  $('#gn').onclick = () => openGen(p => { for (const id of ['np','np2']) { $('#'+id).value = p; $('#'+id).type = 'text'; } });
+  $('#go').onclick = async () => {
+    const np = $('#np').value;
+    { const e = pwError(np); if (e) return toast(e); }
+    if (np !== $('#np2').value) return toast(t('pwMismatch'));
+    $('#go').disabled = true;
+    if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast(t('curPwWrong')); }
+    try {
+      const s1 = rnd(16);
+      const upd = {pwSalt:b64(s1), pwWrapped: await encr(dekRaw, await derive(np, s1))};
+      await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
+      toast(t('pwChanged')); viewSettings();
+    } catch (e) { toast(t('failed', e.message)); const b = $('#go'); if (b) b.disabled = false; }
+  };
+}
 
 function viewChangeQ(){
-  screen('সিকিউরিটি প্রশ্ন বদলান', `<input id="op" type="password" placeholder="বর্তমান মাস্টার পাসওয়ার্ড">
-  ${[1,2,3].map(i=>`<input id="q${i}" placeholder="নতুন প্রশ্ন ${i}"><input id="a${i}" placeholder="উত্তর ${i}">`).join('')}
-  <button class="full" id="go">সেভ করুন</button>
-  <p class="mut">এমন উত্তর দিন যা অন্য কেউ অনুমান করতে পারবে না। ছোট/বড় হাতের পার্থক্য নেই।</p>`);
+  screen(t('chQTitle'), `${pwf('op', t('curPw'))}
+  ${[1,2,3].map(i=>`<input id="q${i}" placeholder="${t('newQn',i)}"><input id="a${i}" placeholder="${t('an',i)}">`).join('')}
+  <button class="full" id="go">${t('save')}</button><p class="mut">${t('secNote')}</p>`, viewSettings);
   $('#go').onclick = async () => {
     const qs = [1,2,3].map(i => $('#q'+i).value.trim()), as = [1,2,3].map(i => $('#a'+i).value);
-    if (qs.some(x=>!x) || as.some(x=>!x.trim())) return toast('৩টি প্রশ্ন ও উত্তর দিন');
+    if (qs.some(x=>!x) || as.some(x=>!x.trim())) return toast(t('needQA'));
     $('#go').disabled = true;
-    if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast('বর্তমান পাসওয়ার্ড ভুল'); }
+    if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast(t('curPwWrong')); }
     try {
       const s2 = rnd(16);
       const upd = {ansSalt:b64(s2), ansWrapped: await encr(dekRaw, await derive(norm(as), s2)), questions: qs};
       await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
-      toast('সিকিউরিটি প্রশ্ন বদলানো হয়েছে'); viewHome();
-    } catch (e) { toast('ব্যর্থ: ' + e.message); $('#go').disabled = false; }
+      toast(t('qChanged')); viewSettings();
+    } catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; }
   };
 }
 
 function viewAutoLock(){
   const cur = parseInt(localStorage.getItem('lockSecs')) || 60;
-  const opts = [[30,'৩০ সেকেন্ড'],[60,'১ মিনিট'],[300,'৫ মিনিট'],[900,'১৫ মিনিট']];
-  screen('অটো-লকের সময়', `<p class="mut">অ্যাপ ব্যাকগ্রাউন্ডে এতক্ষণ থাকলে নিজে লক হবে।</p>
-  ${opts.map(([v,l])=>`<button class="sec opt ${cur===v?'on':''}" data-v="${v}">${l}</button>`).join('')}`);
-  root.querySelectorAll('.opt').forEach(b => b.onclick = () => { localStorage.setItem('lockSecs', b.dataset.v); toast('সেভ হয়েছে'); viewAutoLock(); });
+  const opts = [[30,'s30'],[60,'m1'],[300,'m5'],[900,'m15']];
+  screen(t('alTitle'), `<p class="mut">${t('alNote')}</p>${opts.map(([v,k])=>`<button class="sec opt ${cur===v?'on':''}" data-v="${v}">${t(k)}</button>`).join('')}`, viewSettings);
+  root.querySelectorAll('.opt').forEach(b => b.onclick = () => { localStorage.setItem('lockSecs', b.dataset.v); toast(t('saved')); viewAutoLock(); });
 }
 
-function viewTheme(){
-  const cur = localStorage.getItem('theme') || '';
-  const opts = [['','📱 ফোনের সেটিং অনুযায়ী'],['light','☀️ লাইট মোড'],['dark','🌙 ডার্ক মোড']];
-  screen('চেহারা', opts.map(([v,l])=>`<button class="sec opt ${cur===v?'on':''}" data-v="${v}">${l}</button>`).join(''));
-  root.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-    if (b.dataset.v) localStorage.setItem('theme', b.dataset.v); else localStorage.removeItem('theme');
-    applyTheme(); viewTheme();
+function viewLang(){
+  screen(t('langTitle'), `<button class="sec opt ${lang==='bn'?'on':''}" data-l="bn">${t('langBn')}</button><button class="sec opt ${lang==='en'?'on':''}" data-l="en">${t('langEn')}</button>`, viewSettings);
+  root.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); viewLang(); });
+}
+
+// ---------- সেগমেন্ট ----------
+function viewSegs(){
+  screen(t('sgTitle'), `<p class="mut">${t('sgBuiltin')}</p>
+  ${segs.length ? segs.map(s=>`<div class="item" style="cursor:default"><div class="bar" style="margin:0"><b>${esc(s.name)}</b><div><button class="link" data-r="${s.id}">✏️</button><button class="link" data-d="${s.id}">🗑</button></div></div></div>`).join('') : `<p class="mut">${t('sgNone')}</p>`}
+  <input id="nn" placeholder="${t('sgNew')}"><button class="full" id="ad">${t('sgAdd')}</button>`, viewHome);
+  $('#ad').onclick = async () => {
+    const n = $('#nn').value.trim(); if (!n) return;
+    segs.push({id:'s' + Date.now().toString(36), name:n});
+    try { await saveSegs(); viewSegs(); } catch (e) { segs.pop(); toast(t('failed', e.message)); }
+  };
+  root.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+    const s = segs.find(x => x.id === b.dataset.r), n = prompt(t('sgRename'), s.name);
+    if (n && n.trim()) { const old = s.name; s.name = n.trim(); try { await saveSegs(); } catch (e) { s.name = old; toast(t('failed', e.message)); } viewSegs(); }
+  });
+  root.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => {
+    if (!confirm(t('sgDel'))) return;
+    const id = b.dataset.d, keep = segs; segs = segs.filter(x => x.id !== id);
+    try { await saveSegs(); localStorage.removeItem(thKey(id)); if (curSeg === id) curSeg = 'all'; applyTheme(); } catch (e) { segs = keep; toast(t('failed', e.message)); }
+    viewSegs();
   });
 }
 
+// ---------- থিম ----------
+function viewTheme(sel){
+  sel = sel || curSeg;
+  const mode = localStorage.getItem('mode') || '', th = getTh(sel);
+  const colors = ['#3f51b5','#1976d2','#00796b','#2e7d32','#ef6c00','#c62828','#c2185b','#7b1fa2','#455a64'];
+  screen(t('thTitle'), `<h4 class="sh">${t('thMode')}</h4>
+  ${[['','thAuto'],['light','thLight'],['dark','thDark']].map(([v,k])=>`<button class="sec opt ${mode===v?'on':''}" data-m="${v}">${t(k)}</button>`).join('')}
+  <h4 class="sh">${t('thFor')}</h4>
+  <select id="ss">${['all',...allSegIds()].map(id=>`<option value="${esc(id)}" ${id===sel?'selected':''}>${id==='all'?t('tab_all'):esc(segName(id))}</option>`).join('')}</select>
+  <h4 class="sh">${t('thColor')}</h4>
+  <div>${colors.map(c=>`<button class="sw ${th.c===c?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+  <div class="mut">${t('thCustomColor')}</div><input id="cc" type="color" value="${th.c || '#3f51b5'}">
+  <button class="sec full" id="cr">${t('thReset')}</button>
+  <button class="sec full" id="ip">${t('thImg')}</button><input id="im" type="file" accept="image/*" style="display:none">
+  ${th.img ? `<img class="pv" src="${th.img}" style="max-height:160px"><button class="sec full" id="ir">${t('thImgRm')}</button>` : ''}
+  <p class="mut">${t('thNote')}</p>`);
+  const upd = o => { setTh(sel, {...getTh(sel), ...o}); applyTheme(); viewTheme(sel); };
+  root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m) localStorage.setItem('mode', b.dataset.m); else localStorage.removeItem('mode'); applyMode(); viewTheme(sel); });
+  $('#ss').onchange = e => viewTheme(e.target.value);
+  root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => upd({c: b.dataset.c}));
+  $('#cc').onchange = e => upd({c: e.target.value});
+  $('#cr').onclick = () => { const o = getTh(sel); delete o.c; setTh(sel, o); applyTheme(); viewTheme(sel); };
+  $('#ip').onclick = () => $('#im').click();
+  $('#im').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const d = await resizeImg(f); setTh(sel, {...getTh(sel), img: d}); applyTheme(); viewTheme(sel); }
+    catch { toast(t('thImgFail')); }
+  };
+  const ir = $('#ir'); if (ir) ir.onclick = () => { const o = getTh(sel); delete o.img; setTh(sel, o); applyTheme(); viewTheme(sel); };
+}
+
+// ---------- ট্র্যাশ ----------
+function viewTrash(){
+  const tr = items.filter(i => i.del);
+  screen(t('trTitle'), `<p class="mut">${t('trNote')}</p>
+  ${tr.length ? tr.map(i=>`<div class="item" style="cursor:default"><b>${esc(i.title)||t('noTitle')}</b><small>${i.fileName?'📎 '+esc(i.fileName):''}</small>
+    <div class="row" style="margin-top:8px"><button class="sec" data-rs="${i.id}">${t('trRestore')}</button><button class="danger" data-df="${i.id}">${t('trDel')}</button></div></div>`).join('') + `<button class="danger full" id="ea">${t('trEmptyAll')}</button>` : `<p class="mut center" style="padding-top:40px">${t('trEmpty')}</p>`}`);
+  root.querySelectorAll('[data-rs]').forEach(b => b.onclick = async () => {
+    const it = items.find(i => i.id === b.dataset.rs);
+    try { await saveItem(it, fieldsOf(it, {del:null})); await loadItems(); viewTrash(); } catch (e) { toast(t('failed', e.message)); }
+  });
+  const kill = async list => { for (const it of list) { await delChunks(it.id, it.chunks); await deleteDoc(doc(db,'users',user.uid,'items',it.id)); } await loadItems(); viewTrash(); };
+  root.querySelectorAll('[data-df]').forEach(b => b.onclick = () => { if (confirm(t('trConfirm'))) kill(items.filter(i => i.id === b.dataset.df)).catch(e => toast(t('failed', e.message))); });
+  const ea = $('#ea'); if (ea) ea.onclick = () => { if (confirm(t('trConfirm'))) kill(tr).catch(e => toast(t('failed', e.message))); };
+}
+
+// ---------- ব্যাকআপ / রিস্টোর / ডেটা মোছা ----------
 async function listChunks(id){
   const sn = await getDocs(collection(db,'users',user.uid,'items',id,'chunks'));
   return sn.docs.map(d => [d.id, d.data().d]).sort((a,b) => a[0] < b[0] ? -1 : 1);
 }
-
 async function exportBackup(){
-  toast('ব্যাকআপ তৈরি হচ্ছে…');
+  toast(t('bkMaking'));
   try {
     const snap = await getDocs(itemsCol()), out = [];
-    for (const d of snap.docs) {
-      const x = d.data();
-      out.push({id:d.id, data:x.data, chunks:x.chunks||0, chunkData:(await listChunks(d.id)).map(c=>c[1])});
-    }
+    for (const d of snap.docs) { const x = d.data(); out.push({id:d.id, data:x.data, chunks:x.chunks||0, chunkData:(await listChunks(d.id)).map(c=>c[1])}); }
     const m = {pwSalt:meta.pwSalt, pwWrapped:meta.pwWrapped, ansSalt:meta.ansSalt, ansWrapped:meta.ansWrapped, questions:meta.questions};
+    if (meta.segs) m.segs = meta.segs;
+    const name = 'vault-backup-' + new Date().toISOString().slice(0,10) + '.json';
     const blob = new Blob([JSON.stringify({app:'secret-vault', v:1, meta:m, items:out})], {type:'application/json'});
+    const file = new File([blob], name, {type:'application/json'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try { await navigator.share({files:[file], title:name}); toast(t('bkDone')); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
     const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = 'vault-backup-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url), 10000);
-    toast('ব্যাকআপ ফাইল নামানো হয়েছে (এনক্রিপ্টেড)');
-  } catch (e) { toast('ব্যাকআপ ব্যর্থ: ' + e.message); }
+    a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast(t('bkDone'));
+  } catch (e) { toast(t('bkFail', e.message)); }
 }
-
 function viewRestore(){
-  screen('ব্যাকআপ থেকে ফেরত আনুন', `<p class="mut">⚠️ এতে বর্তমান ভল্টের সব ডেটা মুছে ব্যাকআপের ডেটা বসবে। ফেরত আনার পর <b>ব্যাকআপ নেওয়ার সময়ের মাস্টার পাসওয়ার্ড</b> লাগবে।</p>
-  <input id="f" type="file" accept=".json,application/json"><button class="danger full" id="go">ফেরত আনুন</button>`);
+  screen(t('rsTitle'), `<p class="mut">${t('rsWarn')}</p><input id="f" type="file" accept=".json,application/json"><button class="danger full" id="go">${t('rsBtn')}</button>`, viewSettings);
   $('#go').onclick = async () => {
-    const f = $('#f').files[0]; if (!f) return toast('ব্যাকআপ ফাইল বাছুন');
-    let b; try { b = JSON.parse(await f.text()); if (b.app !== 'secret-vault' || !b.meta || !b.items) throw 0; } catch { return toast('এটি সঠিক ব্যাকআপ ফাইল নয়'); }
-    if (!confirm('বর্তমান সব ডেটা মুছে ব্যাকআপ বসানো হবে। নিশ্চিত?')) return;
-    $('#go').disabled = true; $('#go').textContent = 'অপেক্ষা করুন…';
+    const f = $('#f').files[0]; if (!f) return toast(t('rsPick'));
+    let b; try { b = JSON.parse(await f.text()); if (b.app !== 'secret-vault' || !b.meta || !b.items) throw 0; } catch { return toast(t('rsBad')); }
+    if (!confirm(t('rsConfirm'))) return;
+    $('#go').disabled = true; $('#go').textContent = t('wait');
     try {
       await wipeItems();
       for (const it of b.items) {
@@ -450,117 +739,87 @@ function viewRestore(){
       }
       await setDoc(metaRef(), b.meta);
       localStorage.removeItem('bio_' + user.uid);
-      meta = b.meta; dekRaw = dekKey = null; items = [];
-      toast('ফেরত আনা হয়েছে। ব্যাকআপের পাসওয়ার্ড দিয়ে খুলুন'); render();
-    } catch (e) { toast('ব্যর্থ: ' + e.message); $('#go').disabled = false; $('#go').textContent = 'ফেরত আনুন'; }
+      meta = b.meta; dekRaw = dekKey = null; items = []; segs = [];
+      toast(t('rsOk')); render();
+    } catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; $('#go').textContent = t('rsBtn'); }
   };
 }
-
-async function wipeItems(){
-  const snap = await getDocs(itemsCol());
-  for (const d of snap.docs) { await delChunks(d.id, d.data().chunks || 0); await deleteDoc(d.ref); }
-}
-
-function viewDeleteAll(){
-  screen('সব ডেটা মুছে ফেলুন', `<p class="mut">⚠️ আপনার সব নোট, ছবি, ফাইল এবং ভল্ট সেটআপ চিরতরে মুছে যাবে। ফেরত পাওয়া যাবে না। আগে ব্যাকআপ নিয়ে রাখুন।</p>
-  <input id="op" type="password" placeholder="মাস্টার পাসওয়ার্ড"><button class="danger full" id="go">সব মুছে ফেলুন</button>`);
+function viewWipe(){
+  screen(t('wpTitle'), `<p class="mut">${t('wpWarn')}</p>${pwf('op', t('wpPw'))}<button class="danger full" id="go">${t('wpBtn')}</button>`, viewSettings);
   $('#go').onclick = async () => {
     $('#go').disabled = true;
-    if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast('পাসওয়ার্ড ভুল'); }
-    if (!confirm('শেষবার জিজ্ঞাসা: সব ডেটা মুছে ফেলবেন?')) { $('#go').disabled = false; return; }
-    try {
-      await wipeItems(); await deleteDoc(metaRef());
-      localStorage.removeItem('bio_' + user.uid);
-      meta = null; dekRaw = dekKey = null; items = [];
-      toast('সব ডেটা মুছে ফেলা হয়েছে'); render();
-    } catch (e) { toast('ব্যর্থ: ' + e.message); $('#go').disabled = false; }
+    if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast(t('wrongPw')); }
+    if (!confirm(t('wpConfirm'))) { $('#go').disabled = false; return; }
+    try { await wipeItems(); items = []; toast(t('wpOk')); viewHome(); }
+    catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; }
   };
 }
 
-function viewInfo(k){
-  const T = {
-    ab: ['অ্যাবাউট', `<h3>Secret Vault</h3><p>ভার্সন ${APP_VERSION}</p><p>আপনার ব্যক্তিগত গোপন তথ্যের ভল্ট। শুধু আপনার জন্য।</p><p class="mut">লগইন: ${esc(user.email)}</p>`],
-    hw: ['কীভাবে কাজ করে', `<p>১. আপনার মাস্টার পাসওয়ার্ড থেকে একটা চাবি তৈরি হয়। সেই চাবি দিয়ে আপনার সব তথ্য ফোনেই এনক্রিপ্ট হয়।</p>
-      <p>২. শুধু এনক্রিপ্টেড (অবোধ্য) ডেটা ক্লাউডে যায়। সার্ভারে বা অন্য কেউ আপনার তথ্য পড়তে পারে না।</p>
-      <p>৩. নতুন ফোনে একই Gmail দিয়ে লগইন করে মাস্টার পাসওয়ার্ড দিলে সব ডেটা ফিরে আসে।</p>
-      <p>৪. পাসওয়ার্ড ভুলে গেলে ৩টি সিকিউরিটি প্রশ্নের উত্তর দিয়ে নতুন পাসওয়ার্ড সেট করা যায়।</p>
-      <p>৫. পাসওয়ার্ড ও প্রশ্নের উত্তর দুটোই ভুলে গেলে ডেটা কেউ ফেরাতে পারবে না।</p>`],
-    hp: ['সাহায্য', `<p><b>পাসওয়ার্ড ভুলে গেছেন?</b> লক স্ক্রিনে "পাসওয়ার্ড ভুলে গেছেন?" চাপুন।</p>
-      <p><b>নতুন ফোনে?</b> একই Gmail দিয়ে লগইন করুন, ফিঙ্গারপ্রিন্ট মেনু থেকে আবার চালু করুন।</p>
-      <p><b>ফাইলের সীমা?</b> সর্বোচ্চ ৫ MB।</p>
-      <p><b>নিরাপদ থাকতে:</b> মাঝে মাঝে মেনু থেকে ব্যাকআপ নামিয়ে রাখুন এবং Gmail-এ 2-step verification চালু রাখুন।</p>`]
-  }[k];
-  screen(T[0], T[1]);
+// ---------- সাহায্য / অ্যাবাউট ----------
+function viewAbout(){
+  screen(t('abTitle'), `<h3>Secret Vault</h3><p>${t('abVer', APP_VERSION)}</p><p>${t('abText')}</p><p class="mut">${t('abLogin', esc(user.email))}</p>`, viewSettings);
 }
-
-function viewChangePw(){
-  root.innerHTML = `<div class="wrap"><div class="bar"><h2>পাসওয়ার্ড পরিবর্তন</h2><button class="link" id="back">← ফিরুন</button></div>
-  <input id="op" type="password" placeholder="বর্তমান পাসওয়ার্ড">
-  <input id="np" type="password" placeholder="নতুন পাসওয়ার্ড (৮+, বড়+ছোট অক্ষর, সংখ্যা)">
-  <input id="np2" type="password" placeholder="নতুন পাসওয়ার্ড আবার লিখুন">
-  <button class="full" id="go">পাসওয়ার্ড বদলান</button>
-  <p class="mut">আপনার ডেটা আবার এনক্রিপ্ট করতে হবে না, শুধু চাবির তালা বদলায়। সিকিউরিটি প্রশ্ন ও ফিঙ্গারপ্রিন্ট আগের মতোই থাকবে।</p></div>`;
-  $('#back').onclick = viewHome;
-  $('#go').onclick = async () => {
-    const np = $('#np').value;
-    { const e = pwError(np); if (e) return toast(e); }
-    if (np !== $('#np2').value) return toast('নতুন পাসওয়ার্ড মিলছে না');
-    $('#go').disabled = true;
-    try {
-      try { await decr(meta.pwWrapped, await derive($('#op').value, unb64(meta.pwSalt))); }
-      catch { $('#go').disabled = false; return toast('বর্তমান পাসওয়ার্ড ভুল'); }
-      const s1 = rnd(16);
-      const upd = {pwSalt:b64(s1), pwWrapped: await encr(dekRaw, await derive(np, s1))};
-      await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
-      toast('পাসওয়ার্ড বদলানো হয়েছে'); viewHome();
-    } catch (e) { toast('ব্যর্থ: ' + e.message); const b=$('#go'); if(b) b.disabled=false; }
+function viewHelp(){
+  screen(t('hpTitle'), `<button class="full" id="ck">${t('hpCheck')}</button><pre id="res" style="display:none"></pre>
+  <h4 class="sh">${t('hpFaq')}</h4>${[1,2,3,4,5,6,7].map(n=>`<details><summary>${t('faq'+n+'q')}</summary><p>${t('faq'+n+'a')}</p></details>`).join('')}`, viewSettings);
+  $('#ck').onclick = async () => {
+    const out = [], ok = (b, l) => out.push((b ? '✅ ' : '❌ ') + l);
+    ok(navigator.onLine, t('ck_net')); ok(!!(window.crypto && crypto.subtle), t('ck_crypto')); ok(!!auth.currentUser, t('ck_login'));
+    try { const t0 = Date.now(); await getDoc(metaRef()); ok(true, t('ck_db') + ' (' + (Date.now() - t0) + ' ms)'); }
+    catch (e) { ok(false, t('ck_db') + ': ' + (e.code || e.message)); }
+    ok(await bioSupported(), t('ck_bio'));
+    let ls = true; try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); } catch { ls = false; }
+    ok(ls, t('ck_ls'));
+    const r = $('#res'); r.style.display = 'block'; r.textContent = out.join('\n');
   };
 }
 
+// ---------- আইটেম যোগ / এডিট ----------
 async function viewEdit(it){
   let picked = null, pvUrl = null;
-  const isImg = n => /\.(jpe?g|png|webp|gif|bmp)$/i.test(n || '');
-  root.innerHTML = `<div class="wrap"><div class="bar"><h2>${it?'এডিট':'নতুন'}</h2><button class="link" id="back">← ফিরুন</button></div>
-  <input id="t" placeholder="শিরোনাম" value="${esc(it?.title)}">
-  <input id="c" placeholder="ক্যাটাগরি (যেমন: ব্যাংক, আইডি)" value="${esc(it?.category)}">
-  <textarea id="b" placeholder="লেখা">${esc(it?.body)}</textarea>
-  <input id="f" type="file"><div class="mut" id="fn">${it?.fileName ? '📎 ' + esc(it.fileName) : 'ছবি/ফাইল (সর্বোচ্চ ৫ MB)'}</div>
+  const segOpts = [['', t('edAuto')], ...allSegIds().map(id => [id, segName(id)])];
+  const sel = it ? (it.seg || '') : (curSeg !== 'all' ? curSeg : '');
+  setHTML(`<div class="wrap"><div class="bar"><h2>${it ? t('edEdit') : t('edNew')}</h2><button class="link" id="back">${t('back')}</button></div>
+  <input id="t" placeholder="${t('edTitle')}" value="${esc(it?.title)}">
+  <input id="c" placeholder="${t('edCat')}" value="${esc(it?.category)}">
+  <div class="mut">${t('edSeg')}</div>
+  <select id="sg">${segOpts.map(([v,l]) => `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`).join('')}</select>
+  <textarea id="b" placeholder="${t('edBody')}">${esc(it?.body)}</textarea>
+  <div class="row"><button class="sec" id="gn">${t('gen')}</button><button class="sec" id="cp">${t('copy')}</button></div>
+  <br><label><input type="checkbox" id="pn" ${it?.pin ? 'checked' : ''}>${t('edPin')}</label>
+  <input id="f" type="file"><div class="mut" id="fn">${it?.fileName ? '📎 ' + esc(it.fileName) : t('edFilePh')}</div>
   <div id="pv"></div>
-  ${it?.fileName ? '<button class="sec full" id="dl">⬇ ফাইল খুলুন/নামান</button>' : ''}
-  <button class="full" id="save">সেভ</button>
-  ${it ? '<button class="danger full" id="del">মুছে ফেলুন</button>' : ''}</div>`;
-  $('#back').onclick = () => { if (pvUrl) URL.revokeObjectURL(pvUrl); viewHome(); };
-  const showPv = (blob, name) => {
-    if (pvUrl) URL.revokeObjectURL(pvUrl);
-    pvUrl = URL.createObjectURL(blob);
-    $('#pv').innerHTML = isImg(name) ? `<img class="pv" src="${pvUrl}">` : '';
-  };
+  ${it?.fileName ? `<button class="sec full" id="dl">${t('edOpen')}</button>` : ''}
+  <button class="full" id="save">${t('save')}</button>
+  ${it ? `<button class="danger full" id="del">${t('toTrash')}</button>` : ''}</div>`);
+  const goBack = () => { if (pvUrl) URL.revokeObjectURL(pvUrl); viewHome(); };
+  $('#back').onclick = goBack;
+  const showPv = (blob, name) => { if (pvUrl) URL.revokeObjectURL(pvUrl); pvUrl = URL.createObjectURL(blob); $('#pv').innerHTML = isImg(name) ? `<img class="pv" src="${pvUrl}">` : ''; };
+  $('#gn').onclick = () => openGen(p => { const b = $('#b'); b.value += (b.value && !b.value.endsWith('\n') ? '\n' : '') + p; });
+  $('#cp').onclick = () => copyText($('#b').value);
   $('#f').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
-    if (f.size > MAX_FILE) { e.target.value=''; return toast('ফাইল ৫ MB এর বেশি হতে পারবে না'); }
+    if (f.size > MAX_FILE) { e.target.value = ''; return toast(t('big')); }
     picked = f; $('#fn').textContent = '📎 ' + f.name; showPv(f, f.name);
   };
-  const getBlob = async () => picked ? picked : new Blob([await loadFile(it)]);
   if (it?.fileName && isImg(it.fileName)) loadFile(it).then(b => showPv(new Blob([b]), it.fileName)).catch(()=>{});
   const dl = $('#dl');
   if (dl) dl.onclick = async () => {
-    const blob = await getBlob(), url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = picked?.name || it.fileName; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url), 10000);
+    const blob = picked ? picked : new Blob([await loadFile(it)]), url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = picked?.name || it.fileName; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
   };
   $('#save').onclick = async () => {
-    $('#save').disabled = true; $('#save').textContent = 'সেভ হচ্ছে…';
+    $('#save').disabled = true; $('#save').textContent = t('wait');
     try {
-      await saveItem(it, {title:$('#t').value.trim(), category:$('#c').value.trim(), body:$('#b').value,
+      await saveItem(it, {title:$('#t').value.trim(), category:$('#c').value.trim(), body:$('#b').value, seg:$('#sg').value, pin:$('#pn').checked, del:null,
         bytes: picked ? new Uint8Array(await picked.arrayBuffer()) : null, name: picked?.name});
-      await loadItems(); viewHome();
-    } catch (e) { toast('সেভ ব্যর্থ: ' + e.message); $('#save').disabled = false; $('#save').textContent = 'সেভ'; }
+      await loadItems(); goBack();
+    } catch (e) { toast(t('failed', e.message)); $('#save').disabled = false; $('#save').textContent = t('save'); }
   };
   const del = $('#del');
   if (del) del.onclick = async () => {
-    if (!confirm('মুছে ফেলবেন?')) return;
-    await delChunks(it.id, it.chunks); await deleteDoc(doc(db,'users',user.uid,'items',it.id));
-    await loadItems(); viewHome();
+    try { await saveItem(it, fieldsOf(it, {del: Date.now()})); await loadItems(); toast(t('trashed')); goBack(); }
+    catch (e) { toast(t('failed', e.message)); }
   };
 }
 </script>
