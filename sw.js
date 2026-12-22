@@ -1,10 +1,30 @@
-// ন্যূনতম service worker: অ্যাপ ইন্সটলযোগ্য করে, নেটওয়ার্ক আগে, না পেলে ক্যাশ
-const C = 'vault-v1';
-self.addEventListener('install', e => { self.skipWaiting(); });
-self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+// Secret Vault service worker: offline shell cache, network-first, notification click
+const CACHE = 'vault-cache-v2';
+const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); return r;
-  }).catch(() => caches.match(e.request)));
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  if (u.search.includes('_=')) return; // update-check requests go straight to the network
+  if (u.origin === location.origin) {
+    e.respondWith(fetch(r).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
+      return res;
+    }).catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
+  } else if (/(^|\.)gstatic\.com$|(^|\.)cdnjs\.cloudflare\.com$|(^|\.)jsdelivr\.net$/.test(u.hostname)) {
+    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
+      if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
+      return res;
+    })));
+  }
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow('./')));
 });

@@ -6,15 +6,16 @@
 <meta name="theme-color" content="#3f51b5">
 <title>Secret Vault</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d29;--mut:#6b7080;--pri:#3f51b5;--bd:#dfe2ec;--err:#c62828;--ov:rgba(246,247,251,.84)}
-@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ov:rgba(18,19,26,.84)}}
-:root[data-mode=dark]{--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ov:rgba(18,19,26,.84)}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d29;--mut:#6b7080;--pri:#3f51b5;--bd:#dfe2ec;--err:#c62828;--ovc:#f6f7fb}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ovc:#12131a}}
+:root[data-mode=dark]{--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mut:#9aa0b5;--pri:#8c9eff;--bd:#2d3042;--ovc:#12131a}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:16px}
 #bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
-#bg.has::after{content:'';position:absolute;inset:0;background:var(--ov)}
+#bg.has::after{content:'';position:absolute;inset:0;background:var(--ovc);opacity:var(--ovo,.8)}
 .wrap{max-width:560px;margin:0 auto;padding:16px;padding-bottom:96px}
 h1,h2,h3{margin:8px 0}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:16px;font-family:inherit}
@@ -57,12 +58,41 @@ h4.sh{margin:18px 0 4px;font-size:13px;color:var(--mut);text-transform:uppercase
 details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
 summary{cursor:pointer;font-weight:600}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;font-family:inherit}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sgc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sgc .ic{font-size:34px}.sgc small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;min-height:90px;overflow:hidden;word-break:break-word}
+.card b{display:block;margin-bottom:4px}.card small{color:var(--mut);display:block;max-height:3.8em;overflow:hidden}
+.scrim{position:fixed;inset:0;background:#0007;z-index:40;display:none}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,84vw);background:var(--card);color:var(--tx);z-index:41;transform:translateX(-105%);transition:transform .2s;overflow:auto;padding-bottom:24px}
+.drawer.open{transform:none}
+.drawer .hd{padding:22px 16px;background:var(--pri);color:#fff;cursor:pointer}
+.drawer button.di{display:block;width:100%;text-align:left;background:none;color:var(--tx);border-radius:0;padding:12px 16px}
+.drawer button.di:active{background:var(--bd)}
+.drawer h4{margin:12px 16px 2px;font-size:12px;color:var(--mut)}
+.hb{position:fixed;left:16px;bottom:24px;width:52px;height:52px;border-radius:50%;font-size:24px;padding:0;box-shadow:0 4px 12px #0004;z-index:15;display:none}
+img.logo{width:34px;height:34px;border-radius:9px;object-fit:cover;vertical-align:middle}
+img.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;vertical-align:middle}
+.av0{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--bd);font-size:28px;vertical-align:middle}
+input.ro{background:var(--bd);color:var(--mut)}
+.prow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:6px 0 10px;cursor:pointer}
+.prow .av0,.prow img.avatar{width:44px;height:44px;font-size:20px}
+.badge{background:#c62828;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:2px;vertical-align:top}
+#upd{display:none;position:fixed;top:0;left:0;right:0;z-index:60;background:#ef6c00;color:#fff;padding:10px;text-align:center}
+#upd button{background:#fff;color:#ef6c00;padding:6px 12px;margin-left:8px}
+.pdfp{width:100%;display:block;margin:6px 0;background:#fff;border-radius:6px}
+embed.pdfe{width:100%;height:70vh;border:1px solid var(--bd);border-radius:10px}
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <div id="app"></div>
 <div id="toast"></div>
+<div id="upd"><span id="updt"></span><button id="updb">↻</button></div>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<button class="hb" id="hb">🏠</button>
 
 <script type="module">
 import { firebaseConfig } from "./config.js";
@@ -77,7 +107,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const APP_VERSION = '1.2';
 
 // ================= ভাষা / Language =================
 const I = {
@@ -120,7 +149,23 @@ bn: {
   faq4q:'লগইন হচ্ছে না', faq4a:'ইন্টারনেট আছে কি দেখুন। Chrome-এ পপআপ বন্ধ থাকলে অনুমতি দিন। "সমস্যা পরীক্ষা করুন" চাপুন। তবু না হলে Chrome-এর সাইট ডেটা মুছে আবার চেষ্টা করুন (লোকাল ফিঙ্গারপ্রিন্ট তথ্য মুছবে, ক্লাউড ডেটা না)।',
   faq5q:'ডেটা দেখাচ্ছে না', faq5a:'পেজ নিচে টেনে রিফ্রেশ করুন বা অ্যাপ বন্ধ করে খুলুন। "সমস্যা পরীক্ষা করুন" চাপুন। আপনি ব্যাকআপ থেকেও ফেরত আনতে পারেন।',
   faq6q:'ফাইল আপলোড হচ্ছে না', faq6a:'ফাইল সর্বোচ্চ ৫ MB। বড় ছবি হলে ছোট করে নিন। ইন্টারনেট ঠিক আছে কি না দেখুন।',
-  faq7q:'ব্যাকআপ কীভাবে নেব ও রাখব', faq7a:'⋮ মেনু থেকে "ব্যাকআপ নামান"। শেয়ার মেনু এলে Drive বা নিজের Gmail বেছে নিন। ফাইলটা এনক্রিপ্টেড, কিন্তু নিরাপদ জায়গায় রাখুন। মাসে একবার ব্যাকআপ নেওয়া ভালো।'
+  faq7q:'ব্যাকআপ কীভাবে নেব ও রাখব', faq7a:'⋮ মেনু থেকে "ব্যাকআপ নামান"। শেয়ার মেনু এলে Drive বা নিজের Gmail বেছে নিন। ফাইলটা এনক্রিপ্টেড, কিন্তু নিরাপদ জায়গায় রাখুন। মাসে একবার ব্যাকআপ নেওয়া ভালো।',
+  pwLabel:'পাসওয়ার্ড', signIn:'লগইন', gmailLocked:'জিমেইল (লক করা, এখান থেকে বদলানো যায় না)', wrongAcct:'এই ফোনে শুধু {0} দিয়ে ঢোকা যাবে। জিমেইল বদলাতে ভেতরে ঢুকে মেনু থেকে "জিমেইল পরিবর্তন" ব্যবহার করুন।',
+  seg_vault:'ডাটা ভল্ট', cnt:'{0}টি', lockedSeg:'লক করা',
+  dwCats:'ক্যাটাগরি / সেগমেন্ট', dwManage:'⚙ ক্যাটাগরি ম্যানেজ', dwChangeGmail:'🔄 জিমেইল পরিবর্তন', chGmailAsk:'জিমেইল বদলালে ওই জিমেইলের নিজস্ব আলাদা ভল্ট খুলবে। আপনার বর্তমান ভল্ট মুছবে না। এগোবেন?',
+  mCloudBk:'☁️ ক্লাউডে ব্যাকআপ নিন',
+  slTitle:'সেগমেন্ট লক', slAsk:'এই সেগমেন্টের পিন/পাসওয়ার্ড দিন', slOpen:'খুলুন', slWrong:'ভুল পিন/পাসওয়ার্ড', slSet:'নতুন পিন/পাসওয়ার্ড (৪+ অক্ষর)', slAgain:'আবার লিখুন', slShort:'কমপক্ষে ৪ অক্ষর দিন', slSaved:'লক সেট হয়েছে', slRemoved:'লক সরানো হয়েছে', slCur:'বর্তমান পিন বা মাস্টার পাসওয়ার্ড', slChange:'পিন সেট/বদলান', slRemove:'লক সরান', slNote:'এটা অতিরিক্ত পর্দা-লক। ডেটা আসলে মাস্টার পাসওয়ার্ডের চাবিতেই এনক্রিপ্টেড থাকে।', slHas:'এই সেগমেন্টে লক আছে', slNone:'এই সেগমেন্টে লক নেই',
+  prTitle:'প্রোফাইল', prName:'নাম', prEmail:'জিমেইল', prPhoto:'🖼 ছবি বদলান', prPhotoRm:'ছবি সরান', prSaveName:'নাম সেভ', prItems:'মোট আইটেম: {0}', prBackup:'শেষ ক্লাউড ব্যাকআপ: {0}', prNever:'এখনো নেওয়া হয়নি', prJoined:'অ্যাকাউন্ট খোলা: {0}',
+  lgTitle:'অ্যাপ লোগো', lgPick:'🖼 গ্যালারি থেকে লোগো বাছুন', lgReset:'ডিফল্ট লোগো', lgNote:'লোগো অ্যাপের ভেতরে ও ব্রাউজার ট্যাবে বদলায়। ফোনের হোম স্ক্রিনের আইকন বদলায় না, এটা ব্রাউজারের সীমাবদ্ধতা।',
+  thOpacity:'ব্যাকগ্রাউন্ড ছবি কতটা দেখা যাবে: {0}%',
+  s0:'সাথে সাথে',
+  secAccount:'অ্যাকাউন্ট', secAppearance:'চেহারা', sProfile:'👤 প্রোফাইল', sLogo:'🖼 অ্যাপ লোগো', sTheme:'🎨 থিম', sLocalBk:'💾 লোকাল ব্যাকআপ (ফাইল নামান/শেয়ার)', sCloudBk:'☁️ ক্লাউডে ব্যাকআপ নিন', sCloudRs:'☁️ ক্লাউড ব্যাকআপ থেকে ফেরত আনুন', cbMaking:'ক্লাউডে ব্যাকআপ হচ্ছে…', cbDone:'ক্লাউড ব্যাকআপ হয়েছে', cbNone:'ক্লাউডে কোনো ব্যাকআপ নেই', cbLast:'শেষ ক্লাউড ব্যাকআপ: {0}',
+  exShare:'📤 শেয়ার', exExport:'💾 এক্সপোর্ট', exWarn:'শেয়ার/এক্সপোর্ট করলে ফাইলটি এনক্রিপ্ট ছাড়া যাবে। এগোবেন?',
+  backAgain:'বের হতে আবার ব্যাক চাপুন', saveFirst:'আগে সেভ করুন',
+  pdfRead:'📄 PDF পড়ুন', pdfLoading:'PDF লোড হচ্ছে…', pdfFail:'PDF ভিউয়ার লোড হয়নি। ডাউনলোড করে দেখুন।', pdfTab:'↗ নতুন ট্যাবে খুলুন', pdfEmbed:'ডিফল্ট ভিউয়ারে দেখুন',
+  secPwa:'ইন্সটল ও আপডেট', pwaInstall:'📲 অ্যাপ ইন্সটল করুন', pwaInstalled:'✅ অ্যাপ ইন্সটল করা আছে', pwaNA:'এই ব্রাউজারে ইন্সটল বাটন পাওয়া যায়নি। Chrome মেনু (⋮) → "Add to Home screen" ব্যবহার করুন।', updAvail:'🔄 অ্যাপের নতুন ভার্সন এসেছে', updReload:'রিলোড', sCheckUpd:'🔄 আপডেট খুঁজুন', updNone:'আপনি সর্বশেষ ভার্সনে আছেন', sClearCache:'🧹 ক্যাশ পরিষ্কার করে রিলোড (ডেটা মুছবে না)',
+  sEvents:'📅 ইভেন্ট ও অ্যালার্ম', evTitle:'ইভেন্ট ও অ্যালার্ম', evNew:'➕ নতুন ইভেন্ট', evName:'ইভেন্টের নাম (যেমন: জন্মদিন)', evDate:'তারিখ', evTime:'সময়', evYearly:'প্রতি বছর পুনরাবৃত্তি', evNote:'নোট (ঐচ্ছিক)', evNone:'কোনো ইভেন্ট নেই', evNeed:'নাম ও তারিখ দিন', evNext:'পরবর্তী: {0}', evTest:'🔔 টেস্ট অ্যালার্ম', evNote2:'অ্যালার্ম তখনই বাজবে যখন অ্যাপটি খোলা বা ব্যাকগ্রাউন্ডে চালু আছে। অ্যাপ পুরোপুরি বন্ধ থাকলে সার্ভার ছাড়া বাজানো সম্ভব নয়। পরের বার খুললে মিস হওয়া ইভেন্ট নোটিফিকেশনে দেখাবে।', evRing:'⏰ ইভেন্টের সময় হয়েছে', evStop:'বন্ধ করুন', evSnooze:'৫ মিনিট পরে', evMissed:'মিস হয়েছে: {0}', evHide:'ভল্ট লক থাকলে ইভেন্টের নাম লুকান', evStore:'ইভেন্টের নাম ও সময় এই ফোনে সরল লেখায় থাকে যাতে লক থাকলেও অ্যালার্ম বাজে। বাকি তথ্য এনক্রিপ্টেড।', evDelBtn:'মুছুন',
+  secNotif:'নোটিফিকেশন', sNotif:'🔔 নোটিফিকেশন সেন্টার', ntTitle:'নোটিফিকেশন', ntNone:'কোনো নোটিফিকেশন নেই', ntClear:'সব মুছুন', ntRead:'সব পড়া হয়েছে', ntEnable:'🔔 ব্রাউজার নোটিফিকেশন চালু করুন', ntOn:'✅ ব্রাউজার নোটিফিকেশন চালু আছে', ntDenied:'ব্রাউজারে নোটিফিকেশন বন্ধ করা আছে। Chrome-এর সাইট সেটিংস থেকে চালু করুন।', ntNewFile:'ভল্টে নতুন ছবি/ফাইল যুক্ত হয়েছে', ntUpdate:'অ্যাপের নতুন ভার্সন এসেছে। রিলোড করুন।', main:'মূল স্ক্রিন'
 },
 en: {
   tagline:'Your private data, protected with your Gmail', loginBtn:'Sign in with Google', loginFail:'Login failed: {0}',
@@ -161,7 +206,23 @@ en: {
   faq4q:'I cannot sign in', faq4a:'Check your internet. Allow popups in Chrome. Tap "Check for problems". If it still fails, clear Chrome site data and try again (this removes only local fingerprint info, not cloud data).',
   faq5q:'My data is not showing', faq5a:'Pull down to refresh or close and reopen the app. Tap "Check for problems". You can also restore from a backup.',
   faq6q:'File upload fails', faq6a:'Files can be at most 5 MB. Shrink large photos. Check your internet.',
-  faq7q:'How do I make and keep a backup', faq7a:'Use ⋮ menu → "Download backup". When the share menu appears pick Drive or your own Gmail. The file is encrypted, but keep it somewhere safe. A monthly backup is a good habit.'
+  faq7q:'How do I make and keep a backup', faq7a:'Use ⋮ menu → "Download backup". When the share menu appears pick Drive or your own Gmail. The file is encrypted, but keep it somewhere safe. A monthly backup is a good habit.',
+  pwLabel:'Password', signIn:'Login', gmailLocked:'Gmail (locked, cannot be changed here)', wrongAcct:'Only {0} can sign in on this phone. To change Gmail, sign in and use "Change Gmail" in the menu.',
+  seg_vault:'Data Vault', cnt:'{0} items', lockedSeg:'Locked',
+  dwCats:'Categories / Segments', dwManage:'⚙ Manage categories', dwChangeGmail:'🔄 Change Gmail', chGmailAsk:'Changing Gmail opens that Gmail\'s own separate vault. Your current vault is not deleted. Continue?',
+  mCloudBk:'☁️ Back up to cloud',
+  slTitle:'Segment lock', slAsk:'Enter the PIN/password of this segment', slOpen:'Open', slWrong:'Wrong PIN/password', slSet:'New PIN/password (4+ characters)', slAgain:'Repeat', slShort:'Use at least 4 characters', slSaved:'Lock set', slRemoved:'Lock removed', slCur:'Current PIN or master password', slChange:'Set/change PIN', slRemove:'Remove lock', slNote:'This is an extra screen lock. Your data is actually encrypted with the master password key.', slHas:'This segment has a lock', slNone:'This segment has no lock',
+  prTitle:'Profile', prName:'Name', prEmail:'Gmail', prPhoto:'🖼 Change photo', prPhotoRm:'Remove photo', prSaveName:'Save name', prItems:'Total items: {0}', prBackup:'Last cloud backup: {0}', prNever:'not taken yet', prJoined:'Account created: {0}',
+  lgTitle:'App logo', lgPick:'🖼 Pick logo from gallery', lgReset:'Default logo', lgNote:'The logo changes inside the app and on the browser tab. The phone home-screen icon does not change; that is a browser limitation.',
+  thOpacity:'How much of the background image shows: {0}%',
+  s0:'Immediately',
+  secAccount:'Account', secAppearance:'Appearance', sProfile:'👤 Profile', sLogo:'🖼 App logo', sTheme:'🎨 Theme', sLocalBk:'💾 Local backup (download/share file)', sCloudBk:'☁️ Back up to cloud', sCloudRs:'☁️ Restore from cloud backup', cbMaking:'Backing up to cloud…', cbDone:'Cloud backup done', cbNone:'No cloud backup yet', cbLast:'Last cloud backup: {0}',
+  exShare:'📤 Share', exExport:'💾 Export', exWarn:'Sharing/exporting sends the file unencrypted. Continue?',
+  backAgain:'Press back again to exit', saveFirst:'Save first',
+  pdfRead:'📄 Read PDF', pdfLoading:'Loading PDF…', pdfFail:'PDF viewer could not load. Download it to view.', pdfTab:'↗ Open in new tab', pdfEmbed:'View with default viewer',
+  secPwa:'Install & updates', pwaInstall:'📲 Install app', pwaInstalled:'✅ App is installed', pwaNA:'No install button available in this browser. Use Chrome menu (⋮) → "Add to Home screen".', updAvail:'🔄 A new version of the app is available', updReload:'Reload', sCheckUpd:'🔄 Check for updates', updNone:'You are on the latest version', sClearCache:'🧹 Clear cache and reload (data is kept)',
+  sEvents:'📅 Events & alarms', evTitle:'Events & alarms', evNew:'➕ New event', evName:'Event name (e.g. Birthday)', evDate:'Date', evTime:'Time', evYearly:'Repeat every year', evNote:'Note (optional)', evNone:'No events', evNeed:'Enter a name and date', evNext:'Next: {0}', evTest:'🔔 Test alarm', evNote2:'Alarms ring only while the app is open or running in the background. A fully closed app cannot ring without a server. Missed events appear in notifications when you next open the app.', evRing:'⏰ It is time for your event', evStop:'Stop', evSnooze:'In 5 minutes', evMissed:'Missed: {0}', evHide:'Hide event name while the vault is locked', evStore:'Event names and times are kept as plain text on this phone so alarms ring even while locked. Everything else is encrypted.', evDelBtn:'Delete',
+  secNotif:'Notifications', sNotif:'🔔 Notification center', ntTitle:'Notifications', ntNone:'No notifications', ntClear:'Clear all', ntRead:'Mark all read', ntEnable:'🔔 Turn on browser notifications', ntOn:'✅ Browser notifications are on', ntDenied:'Notifications are blocked in the browser. Enable them in Chrome site settings.', ntNewFile:'A new photo/file was added to the vault', ntUpdate:'A new version of the app is available. Reload.', main:'Main screen'
 }};
 let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (k, ...a) => { let s = I[lang][k] ?? I.bn[k] ?? k; a.forEach((v,i) => s = s.replace('{'+i+'}', v)); return s; };
@@ -179,13 +240,14 @@ let toastT;
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3500);}
 const pwf = (id, ph) => `<div class="pwr"><input id="${id}" type="password" placeholder="${esc(ph)}" autocomplete="off"><button type="button" class="eye" data-f="${id}">👁</button></div>`;
 function setHTML(html){
-  root.onclick = null; root.innerHTML = html;
+  root.onclick = null; closeDrawer(); root.innerHTML = html;
+  document.getElementById('hb').style.display = dekKey ? 'block' : 'none';
   root.querySelectorAll('.eye').forEach(b => b.onclick = () => {
     const i = root.querySelector('#' + b.dataset.f); i.type = i.type === 'password' ? 'text' : 'password';
     b.textContent = i.type === 'password' ? '👁' : '🙈';
   });
 }
-const screen = (title, body, backFn) => { setHTML(`<div class="wrap"><div class="bar"><h2>${title}</h2><button class="link" id="back">${t('back')}</button></div>${body}</div>`); $('#back').onclick = backFn || viewHome; };
+const screen = (title, body, backFn) => { setHTML(`<div class="wrap"><div class="bar"><h2>${title}</h2><button class="link" id="back">${t('back')}</button></div>${body}</div>`); $('#back').onclick = goBack; };
 const langBtn = () => `<button class="link" id="lg">${lang === 'bn' ? 'English' : 'বাংলা'}</button>`;
 const bindLang = () => { const b = $('#lg'); if (b) b.onclick = () => { setLang(lang === 'bn' ? 'en' : 'bn'); render(); }; };
 function setLang(l){ lang = l; localStorage.setItem('lang', l); document.documentElement.lang = l; }
@@ -260,11 +322,13 @@ function openGen(cb){
 // ================= অবস্থা =================
 let user = null, authReady = false, meta = undefined;
 let dekRaw = null, dekKey = null;
-let items = [], segs = [], query = '', cat = '', curSeg = 'all';
+let items = [], segs = [], query = '', cat = '', curSeg = 'all', segQuery = '';
+let locks = {}, unlockedSegs = new Set(), events = [];
+let stack = [], currentFn = null, lastBack = 0, homing = false, allowSwitch = false;
 let hiddenAt = null;
 const MAX_FILE = 5 * 1024 * 1024, CHUNK = 700000, TRASH_MS = 30 * 86400000;
-const BUILTIN = ['note','photo','file'];
-const lockMs = () => (parseInt(localStorage.getItem('lockSecs')) || 60) * 1000;
+const BUILTIN = ['note','photo','file','vault'];
+const lockMs = () => { const v = parseInt(localStorage.getItem('lockSecs')); return (isNaN(v) ? 60 : v) * 1000; };
 const metaRef = () => doc(db, 'users', user.uid);
 const itemsCol = () => collection(db, 'users', user.uid, 'items');
 const pad = i => 'c' + String(i).padStart(4, '0');
@@ -283,6 +347,7 @@ function applyTheme(){
   const bg = document.getElementById('bg'), st = document.documentElement.style;
   const th = user && dekKey ? getTh(curSeg) : {};
   if (th.c) st.setProperty('--pri', th.c); else st.removeProperty('--pri');
+  st.setProperty('--ovo', String(1 - (th.vis ?? 20) / 100));
   if (th.img) { bg.style.backgroundImage = `url(${th.img})`; bg.classList.add('has'); }
   else { bg.style.backgroundImage = ''; bg.classList.remove('has'); }
 }
@@ -298,20 +363,169 @@ function resizeImg(file, max = 1000){
   });
 }
 
-function lockNow(){ dekRaw = null; dekKey = null; items = []; segs = []; render(); }
+function lockNow(){
+  dekRaw = null; dekKey = null; items = []; segs = []; locks = {}; events = []; unlockedSegs = new Set(); stack = []; currentFn = null;
+  closeDrawer(); render();
+}
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
-  else if (hiddenAt && dekKey && Date.now() - hiddenAt > lockMs()) lockNow();
+  else { if (hiddenAt && dekKey && Date.now() - hiddenAt >= lockMs()) lockNow(); checkAlarms(); }
 });
 
 onAuthStateChanged(auth, async u => {
+  if (u) {
+    const le = localStorage.getItem('lastEmail');
+    if (le && u.email !== le && !allowSwitch) { toast(t('wrongAcct', le)); await signOut(auth); return; }
+    localStorage.setItem('lastEmail', u.email);
+  }
   user = u; authReady = true; meta = undefined; dekRaw = dekKey = null; render();
   if (u) {
+    applyLogo(); checkAlarms();
     try { const s = await getDoc(metaRef()); meta = s.exists() ? s.data() : null; }
     catch (e) { toast(t('dbErr', e.message)); meta = undefined; }
     render();
   }
 });
+async function changeGmail(){
+  if (!confirm(t('chGmailAsk'))) return;
+  allowSwitch = true;
+  try { const p = new GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'}); await signInWithPopup(auth, p); }
+  catch (e) { if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') toast(t('loginFail', e.code || e.message)); }
+  setTimeout(() => { allowSwitch = false; }, 2500);
+}
+
+// ================= নেভিগেশন (ব্যাক বাটন অ্যাপের ভেতরেই থাকবে) =================
+function open(fn){ if (currentFn) stack.push(currentFn); currentFn = fn; history.pushState({d: stack.length}, ''); fn(); }
+function goBack(){ history.back(); }
+function goHome(){ const n = stack.length; stack = []; currentFn = viewMain; if (n) { homing = true; history.go(-n); } else viewMain(); }
+history.replaceState({base:1}, ''); history.pushState({d:0}, '');
+window.addEventListener('popstate', () => {
+  if (homing) { homing = false; if (dekKey) viewMain(); return; }
+  if (!dekKey) { history.pushState({d:0}, ''); return; }
+  if (stack.length) { currentFn = stack.pop(); currentFn(); return; }
+  if (Date.now() - lastBack < 2000) { lastBack = 0; history.back(); return; }
+  lastBack = Date.now(); toast(t('backAgain')); history.pushState({d:0}, '');
+});
+document.getElementById('hb').onclick = () => goHome();
+
+// ================= লোগো, প্রোফাইল, পিন =================
+const logoSrc = () => localStorage.getItem('logo') || 'icon-192.png';
+const logoImg = () => `<img class="logo" src="${logoSrc()}" alt="">`;
+function applyLogo(){ const l = document.querySelector('link[rel=icon]'); if (l) l.href = logoSrc(); }
+const nickKey = () => 'nick_' + user.uid, avKey = () => 'av_' + user.uid;
+const dispName = () => localStorage.getItem(nickKey()) || user.displayName || (user.email || '?').split('@')[0];
+const avatarHTML = () => { const a = localStorage.getItem(avKey()) || user.photoURL; return a ? `<img class="avatar" src="${esc(a)}" alt="">` : `<span class="av0">${esc((dispName()[0] || '?').toUpperCase())}</span>`; };
+async function pinHash(pin, salt){
+  const k = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, k, 256)));
+}
+const isLocked = id => !!locks[id] && !unlockedSegs.has(id);
+async function pinOk(id, pin){ const l = locks[id]; return !!l && (await pinHash(pin, unb64(l.s))) === l.h; }
+
+// ================= নোটিফিকেশন, অ্যালার্ম, আপডেট, ইন্সটল =================
+const ntKey = () => 'nt_' + (user ? user.uid : 'x');
+const getNts = () => { try { return JSON.parse(localStorage.getItem(ntKey()) || '[]'); } catch { return []; } };
+const setNts = a => localStorage.setItem(ntKey(), JSON.stringify(a.slice(0, 100)));
+function updateBell(){ const b = document.getElementById('bellc'); if (!b) return; const n = getNts().filter(x => !x.read).length; b.textContent = n ? String(n) : ''; b.style.display = n ? 'inline-block' : 'none'; }
+async function notify(title, body = ''){
+  if (user) { const a = getNts(); a.unshift({id: Date.now() + Math.random(), ts: Date.now(), title, body, read: false}); setNts(a); }
+  updateBell();
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      const r = await navigator.serviceWorker?.ready;
+      if (r?.showNotification) await r.showNotification(title, {body, icon:'icon-192.png', badge:'icon-192.png', tag:'v' + Date.now(), vibrate:[200,100,200]});
+      else new Notification(title, {body, icon:'icon-192.png'});
+    } catch {}
+  }
+}
+const alKey = () => 'al_' + user.uid;
+function nextAt(ev, from = Date.now()){
+  const [y,m,d] = ev.date.split('-').map(Number), [hh,mm] = (ev.time || '09:00').split(':').map(Number);
+  let dt = new Date(y, m-1, d, hh, mm, 0);
+  if (ev.yearly) while (dt.getTime() < from - 600000) dt = new Date(dt.getFullYear() + 1, m-1, d, hh, mm, 0);
+  return dt.getTime();
+}
+function rebuildAlarms(){
+  if (!user) return;
+  localStorage.setItem(alKey(), JSON.stringify(events.map(ev => ({id:ev.id, name:ev.name, yearly:!!ev.yearly, date:ev.date, time:ev.time, at:nextAt(ev)}))));
+}
+let snoozes = [];
+let actx = null, ringTimer = null;
+document.addEventListener('pointerdown', () => {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+  if (actx && actx.state === 'suspended') actx.resume();
+}, {passive:true});
+function beep(){
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+  const t0 = actx.currentTime; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35); o.start(t0); o.stop(t0 + 0.4);
+}
+function stopRing(){ clearInterval(ringTimer); ringTimer = null; }
+function startRing(){ stopRing(); beep(); ringTimer = setInterval(() => { beep(); if (navigator.vibrate) navigator.vibrate([300,150,300]); }, 1000); setTimeout(stopRing, 60000); }
+function ringAlarm(name){
+  const label = (!dekKey && localStorage.getItem('evHide') === '1') ? t('evRing') : name;
+  notify(t('evRing'), label);
+  const ov = document.createElement('div'); ov.className = 'ov'; ov.style.zIndex = 70;
+  ov.innerHTML = `<div class="dlg" style="text-align:center"><div style="font-size:54px">⏰</div><h2>${esc(label)}</h2><div class="mut">${t('evRing')}</div>
+    <button class="full" id="rs">${t('evStop')}</button><button class="sec full" id="rz">${t('evSnooze')}</button></div>`;
+  document.body.appendChild(ov); startRing();
+  ov.querySelector('#rs').onclick = () => { stopRing(); ov.remove(); };
+  ov.querySelector('#rz').onclick = () => { stopRing(); ov.remove(); snoozes.push({name, at: Date.now() + 300000}); };
+}
+function checkAlarms(){
+  const now = Date.now();
+  for (const z of [...snoozes]) if (z.at <= now) { snoozes = snoozes.filter(x => x !== z); ringAlarm(z.name); }
+  if (!user) return;
+  let al; try { al = JSON.parse(localStorage.getItem(alKey()) || '[]'); } catch { return; }
+  const fk = 'fired_' + user.uid; let fired = {}; try { fired = JSON.parse(localStorage.getItem(fk) || '{}'); } catch {}
+  let changed = false;
+  for (const a of al) {
+    const key = a.id + ':' + a.at;
+    if (fired[key] || a.at > now) continue;
+    fired[key] = now; changed = true;
+    if (now - a.at > 15 * 60000) notify(t('evMissed', (!dekKey && localStorage.getItem('evHide') === '1') ? '…' : a.name), new Date(a.at).toLocaleString());
+    else ringAlarm(a.name);
+    if (a.yearly) a.at = nextAt(a, a.at + 3600000);
+  }
+  if (changed) { localStorage.setItem(alKey(), JSON.stringify(al)); localStorage.setItem(fk, JSON.stringify(fired)); }
+}
+setInterval(checkAlarms, 15000);
+
+const APP_VERSION = '1.3';
+function showUpdate(){
+  const b = document.getElementById('upd'); if (!b || b.style.display === 'block') return;
+  document.getElementById('updt').textContent = t('updAvail'); document.getElementById('updb').textContent = t('updReload');
+  document.getElementById('updb').onclick = reloadFresh; b.style.display = 'block';
+  if (user && localStorage.getItem('updNotified') !== 'x') { localStorage.setItem('updNotified', 'x'); notify(t('ntUpdate')); }
+}
+async function checkUpdate(manual){
+  try {
+    const r = await fetch('index.html?_=' + Date.now(), {cache:'no-store'}), x = await r.text();
+    const m = x.match(/const APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION) { localStorage.removeItem('updNotified'); showUpdate(); }
+    else if (manual) toast(t('updNone'));
+  } catch {}
+}
+async function clearAppCache(){
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k)));
+    const rs = await navigator.serviceWorker?.getRegistrations(); if (rs) await Promise.all(rs.map(r => r.unregister())); } catch {}
+}
+async function reloadFresh(){ await clearAppCache(); location.reload(); }
+setTimeout(() => checkUpdate(false), 4000);
+setInterval(() => { if (!document.hidden) checkUpdate(false); }, 600000);
+
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener('appinstalled', () => { deferredInstall = null; });
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+async function doInstall(){
+  if (!deferredInstall) return toast(t('pwaNA'));
+  deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch {} deferredInstall = null;
+}
+
+// ---------- ড্রয়ার ----------
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('scrim').style.display = 'none'; }
+document.getElementById('scrim').onclick = closeDrawer;
 
 // ================= ফিঙ্গারপ্রিন্ট / ফেস (WebAuthn) =================
 const bioStore = () => localStorage.getItem('bio_' + user.uid);
@@ -365,14 +579,17 @@ async function bioUnlock(){
 
 // ================= ডেটা =================
 async function loadSegs(){
-  segs = [];
-  if (meta?.segs) { try { segs = JSON.parse(dec.decode(await decr(meta.segs, dekKey))); } catch {} }
+  segs = []; locks = {}; events = [];
+  if (meta?.segs) {
+    try { const j = JSON.parse(dec.decode(await decr(meta.segs, dekKey))); if (Array.isArray(j)) segs = j; else { segs = j.segs || []; locks = j.locks || {}; events = j.events || []; } } catch {}
+  }
+  rebuildAlarms();
 }
 async function saveSegs(){
-  const e = await encr(enc.encode(JSON.stringify(segs)), dekKey);
+  const e = await encr(enc.encode(JSON.stringify({v:2, segs, locks, events})), dekKey);
   await updateDoc(metaRef(), {segs: e}); meta = {...meta, segs: e};
 }
-async function afterUnlock(){ await loadSegs(); await loadItems(); curSeg = 'all'; render(); }
+async function afterUnlock(){ await loadSegs(); await loadItems(); curSeg = 'all'; unlockedSegs = new Set(); render(); }
 
 async function loadItems(){
   const snap = await getDocs(itemsCol());
@@ -420,6 +637,10 @@ async function checkPw(pw){ try { await decr(meta.pwWrapped, await derive(pw, un
 function logout(){ localStorage.removeItem('bio_' + user.uid); dekRaw = dekKey = null; signOut(auth); }
 
 // ================= স্ক্রিন =================
+const ICONS = {note:'📝', photo:'🖼', file:'📎', vault:'🔐'};
+const segIcon = id => ICONS[id] || '🗂';
+const fmtAt = ms => new Date(ms).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {dateStyle:'medium', timeStyle:'short'});
+
 function render(){
   applyTheme();
   if (!authReady) return setHTML(`<div class="center">${t('loading')}</div>`);
@@ -427,21 +648,25 @@ function render(){
   if (meta === undefined) return setHTML(`<div class="center">${t('loading')}</div>`);
   if (meta === null) return viewSetup();
   if (!dekKey) return viewLock();
-  viewHome();
+  stack = []; currentFn = viewMain; viewMain();
 }
 
+const emailBox = em => `<div class="mut" style="text-align:left">${t('gmailLocked')}</div><input class="ro" id="em" value="${esc(em)}" readonly disabled>`;
+
 function viewLogin(){
-  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:8vh"><div style="font-size:64px">🔐</div><h1>Secret Vault</h1>
-  <p class="mut">${t('tagline')}</p><button class="full" id="go">${t('loginBtn')}</button></div></div>`);
+  const le = localStorage.getItem('lastEmail');
+  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:8vh"><div>${logoImg().replace('class="logo"','class="logo" style="width:72px;height:72px;border-radius:18px"')}</div><h1>Secret Vault</h1>
+  <p class="mut">${t('tagline')}</p>${le ? emailBox(le) : ''}<button class="full" id="go">${t('loginBtn')}</button></div></div>`);
   bindLang();
   $('#go').onclick = async () => {
-    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    try { const p = new GoogleAuthProvider(); if (le) p.setCustomParameters({login_hint: le}); await signInWithPopup(auth, p); }
     catch (e) { toast(t('loginFail', e.code || e.message)); }
   };
 }
 
 function viewSetup(){
   setHTML(`<div class="wrap"><div class="bar"><h2>${t('setupTitle')}</h2><div>${langBtn()}<button class="link" id="out">${t('logout')}</button></div></div>
+  ${emailBox(user.email)}
   <b>${t('masterPw')}</b><div class="mut">${t('masterNote')}</div>
   ${pwf('pw', t('pwPh'))}${pwf('pw2', t('pwAgain'))}
   <button class="sec full" id="gn">${t('gen')}</button>
@@ -462,19 +687,19 @@ function viewSetup(){
       const m = {pwSalt:b64(s1), pwWrapped: await encr(raw, await derive(pw, s1)),
         ansSalt:b64(s2), ansWrapped: await encr(raw, await derive(norm(as), s2)), questions: qs};
       await setDoc(metaRef(), m);
-      meta = m; dekRaw = raw; dekKey = await aesFromRaw(raw); items = []; segs = []; curSeg = 'all'; render();
+      meta = m; dekRaw = raw; dekKey = await aesFromRaw(raw); items = []; segs = []; locks = {}; events = []; curSeg = 'all'; render();
     } catch (e) { toast(t('failed', e.message)); render(); }
   };
 }
 
-async function viewLock(){
+function viewLock(){
   const hasBio = !!bioStore();
-  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:8vh"><div style="font-size:56px">🔒</div><h2>${t('lockTitle')}</h2>
-  ${pwf('pw', t('masterPw'))}
-  <button class="full" id="go">${t('unlock')}</button>
+  setHTML(`<div class="wrap"><div style="text-align:right">${langBtn()}</div><div class="center" style="padding-top:6vh"><div>${logoImg().replace('class="logo"','class="logo" style="width:72px;height:72px;border-radius:18px"')}</div><h2>${t('lockTitle')}</h2>
+  ${emailBox(user.email)}
+  ${pwf('pw', t('pwLabel'))}
+  <button class="full" id="go">${t('signIn')}</button>
   ${hasBio ? `<button class="sec full" id="bio">${t('bioBtn')}</button>` : ''}
-  <button class="link" id="forgot">${t('forgot')}</button>
-  <button class="link" id="out">${t('logout')}</button></div></div>`);
+  <button class="link" id="forgot">${t('forgot')}</button></div></div>`);
   bindLang();
   const go = async () => {
     const lu = parseInt(localStorage.getItem('lockUntil') || '0');
@@ -494,13 +719,15 @@ async function viewLock(){
   };
   $('#go').onclick = go;
   $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
-  $('#forgot').onclick = viewRecover; $('#out').onclick = logout;
+  $('#forgot').onclick = viewRecover;
   if (hasBio) { $('#bio').onclick = bioUnlock; bioUnlock(); }
 }
 
 function viewRecover(){
-  screen(t('recTitle'), `${meta.questions.map((q,i)=>`<div>${esc(q)}</div><input id="a${i}" placeholder="${t('ansPh')}">`).join('')}
-  ${pwf('np', t('newPwPh'))}<button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('reset')}</button>`, render);
+  setHTML(`<div class="wrap"><div class="bar"><h2>${t('recTitle')}</h2><button class="link" id="back">${t('back')}</button></div>
+  ${meta.questions.map((q,i)=>`<div>${esc(q)}</div><input id="a${i}" placeholder="${t('ansPh')}">`).join('')}
+  ${pwf('np', t('newPwPh'))}<button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('reset')}</button></div>`);
+  $('#back').onclick = render;
   $('#gn').onclick = () => openGen(p => { $('#np').value = p; $('#np').type = 'text'; });
   $('#go').onclick = async () => {
     const np = $('#np').value;
@@ -518,74 +745,180 @@ function viewRecover(){
   };
 }
 
-async function viewHome(){
+// ---------- ড্রয়ার ----------
+const segCount = id => items.filter(i => !i.del && segOf(i) === id).length;
+function openDrawer(){
+  const dw = document.getElementById('drawer');
+  dw.innerHTML = `<div class="hd" data-a="pf">${avatarHTML()}<div style="font-weight:700;margin-top:8px">${esc(dispName())}</div><div style="font-size:13px;opacity:.9;word-break:break-all">${esc(user.email)}</div></div>
+  <h4>${t('dwCats')}</h4>
+  ${allSegIds().map(id => `<button class="di" data-seg="${esc(id)}">${isLocked(id) ? '🔒' : segIcon(id)} ${esc(segName(id))}</button>`).join('')}
+  <button class="di" data-a="mg">${t('dwManage')}</button>
+  <h4>${t('secAccount')}</h4>
+  <button class="di" data-a="pf">${t('sProfile')}</button><button class="di" data-a="cg">${t('dwChangeGmail')}</button>
+  <h4>${t('secApp')}</h4>
+  <button class="di" data-a="ev">${t('sEvents')}</button><button class="di" data-a="nt">${t('sNotif')}</button>
+  <button class="di" data-a="th">${t('sTheme')}</button><button class="di" data-a="tr">${t('mTrash')}</button>
+  <button class="di" data-a="st">${t('setTitle')}</button><button class="di" data-a="hp">${t('sHelp')}</button><button class="di" data-a="lo">${t('mLogout')}</button>`;
+  const acts = {pf: viewProfile, mg: viewSegs, cg: changeGmail, ev: viewEvents, nt: viewNotifs, th: () => viewTheme(), tr: viewTrash, st: viewSettings, hp: viewHelp, lo: logout};
+  dw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { closeDrawer(); const f = acts[b.dataset.a]; if (f === changeGmail || f === logout) f(); else open(f); });
+  dw.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { closeDrawer(); openSegment(b.dataset.seg); });
+  dw.classList.add('open'); document.getElementById('scrim').style.display = 'block';
+}
+
+// ---------- মূল স্ক্রিন ----------
+function viewMain(){
   if (!dekKey) return;
+  unlockedSegs.clear(); curSeg = 'all'; applyTheme();
   const q = query.toLowerCase();
-  const live = items.filter(i => !i.del);
-  const cats = [...new Set(live.map(i => i.category).filter(Boolean))];
-  const shown = live.filter(i => (curSeg === 'all' || segOf(i) === curSeg) && (!cat || i.category === cat) &&
-    (!q || i.title.toLowerCase().includes(q) || i.body.toLowerCase().includes(q)));
-  const needBio = !bioStore() && await bioSupported();
-  if (!dekKey) return;
-  setHTML(`<div class="wrap"><div class="bar"><h2>${t('myVault')}</h2>
-    <div><button class="link" id="set" style="font-size:22px;padding:4px 8px">⚙️</button><button class="link" id="menu" style="font-size:28px;padding:0 10px">⋮</button></div></div>
+  const results = q ? items.filter(i => !i.del && !isLocked(segOf(i)) && (i.title.toLowerCase().includes(q) || i.body.toLowerCase().includes(q) || i.category.toLowerCase().includes(q))) : [];
+  setHTML(`<div class="wrap"><div class="bar"><div><button class="link" id="hm" style="font-size:26px;padding:0 10px 0 0">☰</button>${logoImg()}<span style="font-size:19px;font-weight:600;margin-left:8px">${t('myVault')}</span></div>
+    <div><button class="link" id="bell" style="font-size:20px;padding:4px 6px">🔔<span class="badge" id="bellc" style="display:none"></span></button><button class="link" id="menu" style="font-size:28px;padding:0 8px">⋮</button></div></div>
   <div class="menu" id="mn" style="display:none">
-    <div class="em">👤 ${esc(user.email)}</div>
-    <button data-a="bk">${t('mBackup')}</button><button data-a="th">${t('mTheme')}</button><button data-a="tr">${t('mTrash')}</button>
-    <button data-a="lk">${t('mLock')}</button><button data-a="lo">${t('mLogout')}</button>
+    <button data-a="bk">${t('mBackup')}</button><button data-a="cb">${t('mCloudBk')}</button><button data-a="th">${t('mTheme')}</button>
+    <button data-a="tr">${t('mTrash')}</button><button data-a="lk">${t('mLock')}</button>
   </div>
-  ${needBio ? `<div class="banner">${t('bioBanner')}<br><button id="bio" style="margin-top:8px">${t('bioEnableBtn')}</button></div>` : ''}
-  <div class="tabs">${['all', ...allSegIds()].map(id => `<button class="chip ${curSeg===id?'on':''}" data-s="${esc(id)}">${id==='all'?t('tab_all'):esc(segName(id))}</button>`).join('')}<button class="chip" id="addseg">➕</button></div>
+  <div class="prow" id="pr">${avatarHTML()}<div><b>${esc(dispName())}</b><div class="mut">${esc(user.email)}</div></div></div>
   <input id="s" placeholder="${t('search')}" value="${esc(query)}">
-  ${cats.length ? `<div class="row" style="margin-bottom:6px">${['',...cats].map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${c?esc(c):t('tab_all')}</button>`).join('')}</div>` : ''}
-  ${shown.length ? shown.map(i=>`<div class="item" data-id="${i.id}"><b>${i.pin?'📌 ':''}${esc(i.title)||t('noTitle')}</b>
-    <small>${i.fileName?'📎 '+esc(i.fileName)+' ':''}${esc(i.category)}</small></div>`).join('')
-    : `<p class="mut center" style="padding-top:60px">${t('empty')}</p>`}
+  ${q ? (results.length ? `<div class="grid">${results.map(cardHTML).join('')}</div>` : `<p class="mut center" style="padding-top:40px">${t('empty')}</p>`)
+      : `<div class="grid">${allSegIds().map(id => `<div class="sgc" data-seg="${esc(id)}"><div class="ic">${isLocked(id) ? '🔒' : segIcon(id)}</div><b>${esc(segName(id))}</b><small>${isLocked(id) ? t('lockedSeg') : t('cnt', segCount(id))}</small></div>`).join('')}
+         <div class="sgc" id="addseg"><div class="ic">➕</div><b>${t('dwManage').replace('⚙ ','')}</b></div></div>`}
   <button class="fab" id="add">+</button></div>`);
+  updateBell();
   const mn = $('#mn');
+  $('#hm').onclick = e => { e.stopPropagation(); openDrawer(); };
   $('#menu').onclick = e => { e.stopPropagation(); mn.style.display = mn.style.display === 'none' ? 'block' : 'none'; };
-  mn.onclick = e => e.stopPropagation();
-  root.onclick = () => { mn.style.display = 'none'; };
-  const acts = {bk: exportBackup, th: () => viewTheme(), tr: viewTrash, lk: lockNow, lo: logout};
+  mn.onclick = e => e.stopPropagation(); root.onclick = () => { mn.style.display = 'none'; };
+  const acts = {bk: exportBackup, cb: cloudBackup, th: () => open(() => viewTheme()), tr: () => open(viewTrash), lk: lockNow};
   mn.querySelectorAll('button').forEach(b => b.onclick = () => { mn.style.display = 'none'; acts[b.dataset.a](); });
-  $('#set').onclick = viewSettings;
-  if (needBio) $('#bio').onclick = async () => { await enableBio(); viewHome(); };
-  root.querySelectorAll('.tabs [data-s]').forEach(b => b.onclick = () => { curSeg = b.dataset.s; cat = ''; applyTheme(); viewHome(); });
-  $('#addseg').onclick = viewSegs;
-  const sIn = $('#s'); sIn.oninput = () => { query = sIn.value; const p = sIn.selectionStart; viewHome().then(()=>{const n=$('#s'); if(n){n.focus(); n.setSelectionRange(p,p);}}); };
-  root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; viewHome(); });
-  root.querySelectorAll('.item').forEach(e => e.onclick = () => viewEdit(items.find(i => i.id === e.dataset.id)));
-  $('#add').onclick = () => viewEdit(null);
+  $('#bell').onclick = () => open(viewNotifs); $('#pr').onclick = () => open(viewProfile);
+  const sIn = $('#s'); sIn.oninput = () => { query = sIn.value; const p = sIn.selectionStart; viewMain(); const n = $('#s'); n.focus(); n.setSelectionRange(p, p); };
+  root.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => openSegment(b.dataset.seg));
+  root.querySelectorAll('.card').forEach(e => e.onclick = () => { const it = items.find(i => i.id === e.dataset.id); open(() => viewEdit(it)); });
+  const as = $('#addseg'); if (as) as.onclick = () => open(viewSegs);
+  $('#add').onclick = () => open(() => viewEdit(null, ''));
+}
+const cardHTML = i => `<div class="card" data-id="${i.id}"><b>${i.pin ? '📌 ' : ''}${esc(i.title) || t('noTitle')}</b><small>${i.fileName ? '📎 ' + esc(i.fileName) + ' ' : ''}${esc(i.category)}</small><small>${esc(i.body.slice(0, 80))}</small></div>`;
+
+// ---------- সেগমেন্ট ও পিন ----------
+function askPin(id, cb){
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="dlg"><h3>${segIcon(id)} ${esc(segName(id))}</h3><div class="mut">${t('slAsk')}</div>${pwf('sp', t('slAsk'))}
+  <button class="full" id="so">${t('slOpen')}</button><button class="link full" id="sx">${t('close')}</button></div>`;
+  document.body.appendChild(ov);
+  ov.querySelectorAll('.eye').forEach(b => b.onclick = () => { const i = ov.querySelector('#sp'); i.type = i.type === 'password' ? 'text' : 'password'; });
+  const go = async () => { if (await pinOk(id, ov.querySelector('#sp').value)) { unlockedSegs.add(id); ov.remove(); cb(); } else toast(t('slWrong')); };
+  ov.querySelector('#so').onclick = go; ov.querySelector('#sp').onkeydown = e => { if (e.key === 'Enter') go(); };
+  ov.querySelector('#sx').onclick = () => ov.remove(); ov.querySelector('#sp').focus();
+}
+function openSegment(id){ if (isLocked(id)) askPin(id, () => open(() => viewSegment(id))); else open(() => viewSegment(id)); }
+
+function viewSegment(id){
+  if (!dekKey) return;
+  if (isLocked(id)) return goHome();
+  curSeg = id; applyTheme();
+  const q = segQuery.toLowerCase();
+  const base = items.filter(i => !i.del && segOf(i) === id);
+  const cats = [...new Set(base.map(i => i.category).filter(Boolean))];
+  const list = base.filter(i => (!cat || i.category === cat) && (!q || i.title.toLowerCase().includes(q) || i.body.toLowerCase().includes(q)));
+  setHTML(`<div class="wrap"><div class="bar"><div><button class="link" id="bk" style="font-size:22px;padding:4px 10px 4px 0">←</button><b style="font-size:20px">${segIcon(id)} ${esc(segName(id))}</b></div>
+    <div><button class="link" id="lk" style="font-size:20px">${locks[id] ? '🔒' : '🔓'}</button></div></div>
+  <input id="s" placeholder="${t('search')}" value="${esc(segQuery)}">
+  ${cats.length ? `<div class="tabs">${['', ...cats].map(c => `<button class="chip ${cat === c ? 'on' : ''}" data-c="${esc(c)}">${c ? esc(c) : t('tab_all')}</button>`).join('')}</div>` : ''}
+  ${list.length ? `<div class="grid">${list.map(cardHTML).join('')}</div>` : `<p class="mut center" style="padding-top:60px">${t('empty')}</p>`}
+  <button class="fab" id="add">+</button></div>`);
+  $('#bk').onclick = goBack; $('#lk').onclick = () => open(() => viewSegLock(id));
+  const sIn = $('#s'); sIn.oninput = () => { segQuery = sIn.value; const p = sIn.selectionStart; viewSegment(id); const n = $('#s'); n.focus(); n.setSelectionRange(p, p); };
+  root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; viewSegment(id); });
+  root.querySelectorAll('.card').forEach(e => e.onclick = () => { const it = items.find(i => i.id === e.dataset.id); open(() => viewEdit(it)); });
+  $('#add').onclick = () => open(() => viewEdit(null, id));
+}
+
+function viewSegLock(id){
+  const has = !!locks[id];
+  screen(`${t('slTitle')}: ${esc(segName(id))}`, `<p class="mut">${has ? t('slHas') : t('slNone')}</p>
+  ${has ? pwf('cur', t('slCur')) : ''}
+  ${pwf('n1', t('slSet'))}${pwf('n2', t('slAgain'))}
+  <button class="full" id="sv">${t('slChange')}</button>
+  ${has ? `<button class="danger full" id="rm">${t('slRemove')}</button>` : ''}<p class="mut">${t('slNote')}</p>`);
+  const authed = async () => !has || (await pinOk(id, $('#cur').value)) || (await checkPw($('#cur').value));
+  $('#sv').onclick = async () => {
+    const a = $('#n1').value; if (a.length < 4) return toast(t('slShort')); if (a !== $('#n2').value) return toast(t('pwMismatch'));
+    if (!(await authed())) return toast(t('slWrong'));
+    try { const s1 = rnd(16); locks[id] = {s:b64(s1), h: await pinHash(a, s1)}; await saveSegs(); unlockedSegs.add(id); toast(t('slSaved')); goBack(); }
+    catch (e) { toast(t('failed', e.message)); }
+  };
+  const rm = $('#rm'); if (rm) rm.onclick = async () => {
+    if (!(await authed())) return toast(t('slWrong'));
+    try { delete locks[id]; await saveSegs(); unlockedSegs.delete(id); toast(t('slRemoved')); goBack(); } catch (e) { toast(t('failed', e.message)); }
+  };
+}
+
+// ---------- প্রোফাইল ----------
+function viewProfile(){
+  const joined = user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString() : '-';
+  screen(t('prTitle'), `<div style="text-align:center">${avatarHTML().replace('class="avatar"','class="avatar" style="width:96px;height:96px"')}</div>
+  <div class="mut">${t('prName')}</div><input id="nm" value="${esc(dispName())}">
+  <button class="sec full" id="sn">${t('prSaveName')}</button>
+  <div class="mut" style="margin-top:12px">${t('prEmail')}</div><input class="ro" value="${esc(user.email)}" readonly disabled>
+  <button class="sec full" id="ph">${t('prPhoto')}</button><input id="pf" type="file" accept="image/*" style="display:none">
+  ${localStorage.getItem(avKey()) ? `<button class="sec full" id="pr">${t('prPhotoRm')}</button>` : ''}
+  <button class="sec full" id="cg">${t('dwChangeGmail')}</button>
+  <p class="mut">${t('prItems', items.filter(i => !i.del).length)}<br>${t('prJoined', joined)}</p><p class="mut" id="lb"></p>`);
+  loadCbInfo().then(i => { const e = $('#lb'); if (e) e.textContent = t('prBackup', i ? fmtAt(i.at) : t('prNever')); });
+  $('#sn').onclick = () => { const v = $('#nm').value.trim(); if (v) localStorage.setItem(nickKey(), v); else localStorage.removeItem(nickKey()); toast(t('saved')); };
+  $('#ph').onclick = () => $('#pf').click();
+  $('#pf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { localStorage.setItem(avKey(), await resizeImg(f, 200)); viewProfile(); } catch { toast(t('thImgFail')); } };
+  const pr = $('#pr'); if (pr) pr.onclick = () => { localStorage.removeItem(avKey()); viewProfile(); };
+  $('#cg').onclick = changeGmail;
 }
 
 // ---------- সেটিংস ----------
 async function viewSettings(){
-  const bioOn = !!bioStore(), canBio = await bioSupported();
+  const bioOn = !!bioStore(), canBio = await bioSupported(), cbi = await loadCbInfo();
   if (!dekKey) return;
   screen(t('setTitle'), `<div class="mut">👤 ${esc(user.email)}</div>
+  <h4 class="sh">${t('secAccount')}</h4>
+  <button class="sec opt" data-a="pf">${t('sProfile')}</button><button class="sec opt" data-a="cg">${t('dwChangeGmail')}</button>
   <h4 class="sh">${t('secSecurity')}</h4>
   <button class="sec opt" data-a="pw">${t('sChangePw')}</button>
   <button class="sec opt" data-a="sq">${t('sQ')}</button>
   ${canBio ? (bioOn ? `<button class="sec opt" data-a="bo">${t('bioOff')}</button>` : `<button class="sec opt" data-a="bn">${t('bioOn')}</button>`) : ''}
   <button class="sec opt" data-a="al">${t('sLock')}</button>
   <h4 class="sh">${t('secData')}</h4>
+  <button class="sec opt" data-a="lb">${t('sLocalBk')}</button>
+  <button class="sec opt" data-a="cb">${t('sCloudBk')}</button><div class="mut">${t('cbLast', cbi ? fmtAt(cbi.at) : t('prNever'))}</div>
+  <button class="sec opt" data-a="cr">${t('sCloudRs')}</button>
   <button class="sec opt" data-a="rs">${t('sRestore')}</button>
   <button class="sec opt" data-a="wp">${t('sWipe')}</button>
-  <h4 class="sh">${t('secApp')}</h4>
-  <button class="sec opt" data-a="sg">${t('sSegs')}</button>
-  <button class="sec opt" data-a="lg">${t('sLang')}</button>
+  <h4 class="sh">${t('secAppearance')}</h4>
+  <button class="sec opt" data-a="th">${t('sTheme')}</button><button class="sec opt" data-a="lo">${t('sLogo')}</button>
+  <button class="sec opt" data-a="sg">${t('sSegs')}</button><button class="sec opt" data-a="lg">${t('sLang')}</button>
+  <h4 class="sh">${t('secNotif')}</h4>
+  <button class="sec opt" data-a="ev">${t('sEvents')}</button><button class="sec opt" data-a="nt">${t('sNotif')}</button><button class="sec opt" data-a="ne">${notifLabel()}</button>
+  <h4 class="sh">${t('secPwa')}</h4>
+  <button class="sec opt" data-a="in">${isStandalone() ? t('pwaInstalled') : t('pwaInstall')}</button>
+  <button class="sec opt" data-a="cu">${t('sCheckUpd')}</button><button class="sec opt" data-a="cc">${t('sClearCache')}</button>
   <h4 class="sh">${t('secInfo')}</h4>
-  <button class="sec opt" data-a="hp">${t('sHelp')}</button>
-  <button class="sec opt" data-a="ab">${t('sAbout')}</button>`);
-  const acts = {pw: viewChangePw, sq: viewChangeQ, al: viewAutoLock, rs: viewRestore, wp: viewWipe, sg: viewSegs, lg: viewLang, hp: viewHelp, ab: viewAbout,
+  <button class="sec opt" data-a="hp">${t('sHelp')}</button><button class="sec opt" data-a="ab">${t('sAbout')}</button>`);
+  const acts = {pf: () => open(viewProfile), cg: changeGmail, pw: () => open(viewChangePw), sq: () => open(viewChangeQ), al: () => open(viewAutoLock),
+    lb: exportBackup, cb: async () => { await cloudBackup(); viewSettings(); }, cr: restoreCloud, rs: () => open(viewRestore), wp: () => open(viewWipe),
+    th: () => open(() => viewTheme()), lo: () => open(viewLogo), sg: () => open(viewSegs), lg: () => open(viewLang),
+    ev: () => open(viewEvents), nt: () => open(viewNotifs), ne: async () => { await askNotif(); viewSettings(); },
+    in: doInstall, cu: () => checkUpdate(true), cc: reloadFresh, hp: () => open(viewHelp), ab: () => open(viewAbout),
     bn: async () => { await enableBio(); viewSettings(); },
     bo: () => { localStorage.removeItem('bio_' + user.uid); toast(t('bioOffDone')); viewSettings(); }};
   root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => acts[b.dataset.a]());
 }
+const notifLabel = () => !('Notification' in window) ? t('ntDenied') : Notification.permission === 'granted' ? t('ntOn') : t('ntEnable');
+async function askNotif(){
+  if (!('Notification' in window)) return toast(t('ntDenied'));
+  if (Notification.permission === 'granted') return toast(t('ntOn'));
+  const r = await Notification.requestPermission(); toast(r === 'granted' ? t('ntOn') : t('ntDenied'));
+}
 
 function viewChangePw(){
   screen(t('chPwTitle'), `${pwf('op', t('curPw'))}${pwf('np', t('newPwPh'))}${pwf('np2', t('newPwAgain'))}
-  <button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('chPwBtn')}</button><p class="mut">${t('chPwNote')}</p>`, viewSettings);
+  <button class="sec full" id="gn">${t('gen')}</button><button class="full" id="go">${t('chPwBtn')}</button><p class="mut">${t('chPwNote')}</p>`);
   $('#gn').onclick = () => openGen(p => { for (const id of ['np','np2']) { $('#'+id).value = p; $('#'+id).type = 'text'; } });
   $('#go').onclick = async () => {
     const np = $('#np').value;
@@ -597,7 +930,7 @@ function viewChangePw(){
       const s1 = rnd(16);
       const upd = {pwSalt:b64(s1), pwWrapped: await encr(dekRaw, await derive(np, s1))};
       await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
-      toast(t('pwChanged')); viewSettings();
+      toast(t('pwChanged')); goBack();
     } catch (e) { toast(t('failed', e.message)); const b = $('#go'); if (b) b.disabled = false; }
   };
 }
@@ -605,7 +938,7 @@ function viewChangePw(){
 function viewChangeQ(){
   screen(t('chQTitle'), `${pwf('op', t('curPw'))}
   ${[1,2,3].map(i=>`<input id="q${i}" placeholder="${t('newQn',i)}"><input id="a${i}" placeholder="${t('an',i)}">`).join('')}
-  <button class="full" id="go">${t('save')}</button><p class="mut">${t('secNote')}</p>`, viewSettings);
+  <button class="full" id="go">${t('save')}</button><p class="mut">${t('secNote')}</p>`);
   $('#go').onclick = async () => {
     const qs = [1,2,3].map(i => $('#q'+i).value.trim()), as = [1,2,3].map(i => $('#a'+i).value);
     if (qs.some(x=>!x) || as.some(x=>!x.trim())) return toast(t('needQA'));
@@ -615,28 +948,37 @@ function viewChangeQ(){
       const s2 = rnd(16);
       const upd = {ansSalt:b64(s2), ansWrapped: await encr(dekRaw, await derive(norm(as), s2)), questions: qs};
       await updateDoc(metaRef(), upd); meta = {...meta, ...upd};
-      toast(t('qChanged')); viewSettings();
+      toast(t('qChanged')); goBack();
     } catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; }
   };
 }
 
 function viewAutoLock(){
-  const cur = parseInt(localStorage.getItem('lockSecs')) || 60;
-  const opts = [[30,'s30'],[60,'m1'],[300,'m5'],[900,'m15']];
-  screen(t('alTitle'), `<p class="mut">${t('alNote')}</p>${opts.map(([v,k])=>`<button class="sec opt ${cur===v?'on':''}" data-v="${v}">${t(k)}</button>`).join('')}`, viewSettings);
+  const v0 = parseInt(localStorage.getItem('lockSecs')), cur = isNaN(v0) ? 60 : v0;
+  const opts = [[0,'s0'],[30,'s30'],[60,'m1'],[300,'m5'],[900,'m15']];
+  screen(t('alTitle'), `<p class="mut">${t('alNote')}</p>${opts.map(([v,k])=>`<button class="sec opt ${cur===v?'on':''}" data-v="${v}">${t(k)}</button>`).join('')}`);
   root.querySelectorAll('.opt').forEach(b => b.onclick = () => { localStorage.setItem('lockSecs', b.dataset.v); toast(t('saved')); viewAutoLock(); });
 }
 
 function viewLang(){
-  screen(t('langTitle'), `<button class="sec opt ${lang==='bn'?'on':''}" data-l="bn">${t('langBn')}</button><button class="sec opt ${lang==='en'?'on':''}" data-l="en">${t('langEn')}</button>`, viewSettings);
+  screen(t('langTitle'), `<button class="sec opt ${lang==='bn'?'on':''}" data-l="bn">${t('langBn')}</button><button class="sec opt ${lang==='en'?'on':''}" data-l="en">${t('langEn')}</button>`);
   root.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); viewLang(); });
 }
 
-// ---------- সেগমেন্ট ----------
+function viewLogo(){
+  screen(t('lgTitle'), `<div style="text-align:center">${logoImg().replace('class="logo"','class="logo" style="width:96px;height:96px;border-radius:22px"')}</div>
+  <button class="sec full" id="lp">${t('lgPick')}</button><input id="lf" type="file" accept="image/*" style="display:none">
+  ${localStorage.getItem('logo') ? `<button class="sec full" id="lr">${t('lgReset')}</button>` : ''}<p class="mut">${t('lgNote')}</p>`);
+  $('#lp').onclick = () => $('#lf').click();
+  $('#lf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { localStorage.setItem('logo', await resizeImg(f, 192)); applyLogo(); viewLogo(); } catch { toast(t('thImgFail')); } };
+  const lr = $('#lr'); if (lr) lr.onclick = () => { localStorage.removeItem('logo'); applyLogo(); viewLogo(); };
+}
+
+// ---------- সেগমেন্ট ম্যানেজ ----------
 function viewSegs(){
   screen(t('sgTitle'), `<p class="mut">${t('sgBuiltin')}</p>
   ${segs.length ? segs.map(s=>`<div class="item" style="cursor:default"><div class="bar" style="margin:0"><b>${esc(s.name)}</b><div><button class="link" data-r="${s.id}">✏️</button><button class="link" data-d="${s.id}">🗑</button></div></div></div>`).join('') : `<p class="mut">${t('sgNone')}</p>`}
-  <input id="nn" placeholder="${t('sgNew')}"><button class="full" id="ad">${t('sgAdd')}</button>`, viewHome);
+  <input id="nn" placeholder="${t('sgNew')}"><button class="full" id="ad">${t('sgAdd')}</button>`);
   $('#ad').onclick = async () => {
     const n = $('#nn').value.trim(); if (!n) return;
     segs.push({id:'s' + Date.now().toString(36), name:n});
@@ -648,8 +990,8 @@ function viewSegs(){
   });
   root.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => {
     if (!confirm(t('sgDel'))) return;
-    const id = b.dataset.d, keep = segs; segs = segs.filter(x => x.id !== id);
-    try { await saveSegs(); localStorage.removeItem(thKey(id)); if (curSeg === id) curSeg = 'all'; applyTheme(); } catch (e) { segs = keep; toast(t('failed', e.message)); }
+    const id = b.dataset.d, keep = segs, keepL = locks; segs = segs.filter(x => x.id !== id); locks = {...locks}; delete locks[id];
+    try { await saveSegs(); localStorage.removeItem(thKey(id)); } catch (e) { segs = keep; locks = keepL; toast(t('failed', e.message)); }
     viewSegs();
   });
 }
@@ -659,30 +1001,32 @@ function viewTheme(sel){
   sel = sel || curSeg;
   const mode = localStorage.getItem('mode') || '', th = getTh(sel);
   const colors = ['#3f51b5','#1976d2','#00796b','#2e7d32','#ef6c00','#c62828','#c2185b','#7b1fa2','#455a64'];
+  const vis = th.vis ?? 20;
   screen(t('thTitle'), `<h4 class="sh">${t('thMode')}</h4>
   ${[['','thAuto'],['light','thLight'],['dark','thDark']].map(([v,k])=>`<button class="sec opt ${mode===v?'on':''}" data-m="${v}">${t(k)}</button>`).join('')}
   <h4 class="sh">${t('thFor')}</h4>
-  <select id="ss">${['all',...allSegIds()].map(id=>`<option value="${esc(id)}" ${id===sel?'selected':''}>${id==='all'?t('tab_all'):esc(segName(id))}</option>`).join('')}</select>
+  <select id="ss">${['all',...allSegIds()].map(id=>`<option value="${esc(id)}" ${id===sel?'selected':''}>${id==='all'?t('main'):esc(segName(id))}</option>`).join('')}</select>
   <h4 class="sh">${t('thColor')}</h4>
   <div>${colors.map(c=>`<button class="sw ${th.c===c?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
   <div class="mut">${t('thCustomColor')}</div><input id="cc" type="color" value="${th.c || '#3f51b5'}">
   <button class="sec full" id="cr">${t('thReset')}</button>
   <button class="sec full" id="ip">${t('thImg')}</button><input id="im" type="file" accept="image/*" style="display:none">
   ${th.img ? `<img class="pv" src="${th.img}" style="max-height:160px"><button class="sec full" id="ir">${t('thImgRm')}</button>` : ''}
+  <div class="mut" id="vl" style="margin-top:12px">${t('thOpacity', vis)}</div><input id="vs" type="range" min="10" max="100" step="5" value="${vis}">
   <p class="mut">${t('thNote')}</p>`);
   const upd = o => { setTh(sel, {...getTh(sel), ...o}); applyTheme(); viewTheme(sel); };
   root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m) localStorage.setItem('mode', b.dataset.m); else localStorage.removeItem('mode'); applyMode(); viewTheme(sel); });
-  $('#ss').onchange = e => viewTheme(e.target.value);
+  $('#ss').onchange = e => { curSeg = e.target.value; applyTheme(); viewTheme(curSeg); };
   root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => upd({c: b.dataset.c}));
   $('#cc').onchange = e => upd({c: e.target.value});
   $('#cr').onclick = () => { const o = getTh(sel); delete o.c; setTh(sel, o); applyTheme(); viewTheme(sel); };
   $('#ip').onclick = () => $('#im').click();
   $('#im').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = await resizeImg(f); setTh(sel, {...getTh(sel), img: d}); applyTheme(); viewTheme(sel); }
-    catch { toast(t('thImgFail')); }
+    try { const d = await resizeImg(f); upd({img: d}); } catch { toast(t('thImgFail')); }
   };
   const ir = $('#ir'); if (ir) ir.onclick = () => { const o = getTh(sel); delete o.img; setTh(sel, o); applyTheme(); viewTheme(sel); };
+  $('#vs').oninput = e => { const v = +e.target.value; setTh(sel, {...getTh(sel), vis: v}); $('#vl').textContent = t('thOpacity', v); applyTheme(); };
 }
 
 // ---------- ট্র্যাশ ----------
@@ -700,20 +1044,23 @@ function viewTrash(){
   const ea = $('#ea'); if (ea) ea.onclick = () => { if (confirm(t('trConfirm'))) kill(tr).catch(e => toast(t('failed', e.message))); };
 }
 
-// ---------- ব্যাকআপ / রিস্টোর / ডেটা মোছা ----------
-async function listChunks(id){
-  const sn = await getDocs(collection(db,'users',user.uid,'items',id,'chunks'));
+// ---------- ব্যাকআপ (লোকাল ও ক্লাউড) ----------
+async function listChunksAt(...p){
+  const sn = await getDocs(collection(db, ...p));
   return sn.docs.map(d => [d.id, d.data().d]).sort((a,b) => a[0] < b[0] ? -1 : 1);
+}
+const listChunks = id => listChunksAt('users', user.uid, 'items', id, 'chunks');
+const metaForBackup = () => { const m = {pwSalt:meta.pwSalt, pwWrapped:meta.pwWrapped, ansSalt:meta.ansSalt, ansWrapped:meta.ansWrapped, questions:meta.questions}; if (meta.segs) m.segs = meta.segs; return m; };
+async function buildBackup(){
+  const snap = await getDocs(itemsCol()), out = [];
+  for (const d of snap.docs) { const x = d.data(); out.push({id:d.id, data:x.data, chunks:x.chunks||0, chunkData:(await listChunks(d.id)).map(c=>c[1])}); }
+  return {app:'secret-vault', v:1, meta:metaForBackup(), items:out};
 }
 async function exportBackup(){
   toast(t('bkMaking'));
   try {
-    const snap = await getDocs(itemsCol()), out = [];
-    for (const d of snap.docs) { const x = d.data(); out.push({id:d.id, data:x.data, chunks:x.chunks||0, chunkData:(await listChunks(d.id)).map(c=>c[1])}); }
-    const m = {pwSalt:meta.pwSalt, pwWrapped:meta.pwWrapped, ansSalt:meta.ansSalt, ansWrapped:meta.ansWrapped, questions:meta.questions};
-    if (meta.segs) m.segs = meta.segs;
     const name = 'vault-backup-' + new Date().toISOString().slice(0,10) + '.json';
-    const blob = new Blob([JSON.stringify({app:'secret-vault', v:1, meta:m, items:out})], {type:'application/json'});
+    const blob = new Blob([JSON.stringify(await buildBackup())], {type:'application/json'});
     const file = new File([blob], name, {type:'application/json'});
     if (navigator.canShare && navigator.canShare({files:[file]})) {
       try { await navigator.share({files:[file], title:name}); toast(t('bkDone')); return; }
@@ -724,44 +1071,112 @@ async function exportBackup(){
     toast(t('bkDone'));
   } catch (e) { toast(t('bkFail', e.message)); }
 }
+async function loadCbInfo(){ try { const s = await getDoc(doc(db,'users',user.uid,'cbinfo','latest')); return s.exists() ? s.data() : null; } catch { return null; } }
+async function cloudBackup(){
+  toast(t('cbMaking'));
+  try {
+    const old = await getDocs(collection(db,'users',user.uid,'cb'));
+    for (const d of old.docs) { const ch = await getDocs(collection(db,'users',user.uid,'cb',d.id,'chunks')); for (const c of ch.docs) await deleteDoc(c.ref); await deleteDoc(d.ref); }
+    const b = await buildBackup();
+    for (const it of b.items) {
+      for (let i = 0; i < it.chunkData.length; i++) await setDoc(doc(db,'users',user.uid,'cb',it.id,'chunks',pad(i)), {d:it.chunkData[i]});
+      await setDoc(doc(db,'users',user.uid,'cb',it.id), {data:it.data, chunks:it.chunks});
+    }
+    await setDoc(doc(db,'users',user.uid,'cbinfo','latest'), {at:Date.now(), count:b.items.length, meta:b.meta});
+    toast(t('cbDone'));
+  } catch (e) { toast(t('bkFail', e.message)); }
+}
+async function restoreCloud(){
+  const info = await loadCbInfo(); if (!info) return toast(t('cbNone'));
+  if (!confirm(t('rsConfirm'))) return;
+  try {
+    const snap = await getDocs(collection(db,'users',user.uid,'cb')), its = [];
+    for (const d of snap.docs) { const x = d.data(); its.push({id:d.id, data:x.data, chunks:x.chunks||0, chunkData:(await listChunksAt('users', user.uid, 'cb', d.id, 'chunks')).map(c=>c[1])}); }
+    await applyBackup({app:'secret-vault', v:1, meta:info.meta, items:its});
+  } catch (e) { toast(t('failed', e.message)); }
+}
+async function applyBackup(b){
+  await wipeItems();
+  for (const it of b.items) {
+    for (let i=0;i<it.chunkData.length;i++) await setDoc(doc(db,'users',user.uid,'items',it.id,'chunks',pad(i)), {d:it.chunkData[i]});
+    await setDoc(doc(db,'users',user.uid,'items',it.id), {data:it.data, chunks:it.chunks, updated:serverTimestamp()});
+  }
+  await setDoc(metaRef(), b.meta);
+  localStorage.removeItem('bio_' + user.uid);
+  meta = b.meta; dekRaw = dekKey = null; items = []; segs = []; locks = {}; events = []; stack = []; currentFn = null;
+  toast(t('rsOk')); render();
+}
 function viewRestore(){
-  screen(t('rsTitle'), `<p class="mut">${t('rsWarn')}</p><input id="f" type="file" accept=".json,application/json"><button class="danger full" id="go">${t('rsBtn')}</button>`, viewSettings);
+  screen(t('rsTitle'), `<p class="mut">${t('rsWarn')}</p><input id="f" type="file" accept=".json,application/json"><button class="danger full" id="go">${t('rsBtn')}</button>`);
   $('#go').onclick = async () => {
     const f = $('#f').files[0]; if (!f) return toast(t('rsPick'));
     let b; try { b = JSON.parse(await f.text()); if (b.app !== 'secret-vault' || !b.meta || !b.items) throw 0; } catch { return toast(t('rsBad')); }
     if (!confirm(t('rsConfirm'))) return;
     $('#go').disabled = true; $('#go').textContent = t('wait');
-    try {
-      await wipeItems();
-      for (const it of b.items) {
-        for (let i=0;i<it.chunkData.length;i++) await setDoc(doc(db,'users',user.uid,'items',it.id,'chunks',pad(i)), {d:it.chunkData[i]});
-        await setDoc(doc(db,'users',user.uid,'items',it.id), {data:it.data, chunks:it.chunks, updated:serverTimestamp()});
-      }
-      await setDoc(metaRef(), b.meta);
-      localStorage.removeItem('bio_' + user.uid);
-      meta = b.meta; dekRaw = dekKey = null; items = []; segs = [];
-      toast(t('rsOk')); render();
-    } catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; $('#go').textContent = t('rsBtn'); }
+    try { await applyBackup(b); } catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; $('#go').textContent = t('rsBtn'); }
   };
 }
 function viewWipe(){
-  screen(t('wpTitle'), `<p class="mut">${t('wpWarn')}</p>${pwf('op', t('wpPw'))}<button class="danger full" id="go">${t('wpBtn')}</button>`, viewSettings);
+  screen(t('wpTitle'), `<p class="mut">${t('wpWarn')}</p>${pwf('op', t('wpPw'))}<button class="danger full" id="go">${t('wpBtn')}</button>`);
   $('#go').onclick = async () => {
     $('#go').disabled = true;
     if (!(await checkPw($('#op').value))) { $('#go').disabled = false; return toast(t('wrongPw')); }
     if (!confirm(t('wpConfirm'))) { $('#go').disabled = false; return; }
-    try { await wipeItems(); items = []; toast(t('wpOk')); viewHome(); }
+    try { await wipeItems(); items = []; toast(t('wpOk')); goHome(); }
     catch (e) { toast(t('failed', e.message)); $('#go').disabled = false; }
   };
 }
 
+// ---------- ইভেন্ট ও অ্যালার্ম ----------
+function viewEvents(){
+  const list = events.map(e => ({...e, at: nextAt(e)})).sort((a,b) => a.at - b.at);
+  screen(t('evTitle'), `<p class="mut">${t('evNote2')}</p>
+  ${list.length ? list.map(e=>`<div class="item" data-id="${e.id}"><b>🔔 ${esc(e.name)}</b><small>${t('evNext', fmtAt(e.at))}${e.yearly?' · 🔁':''}</small></div>`).join('') : `<p class="mut">${t('evNone')}</p>`}
+  <button class="full" id="ad">${t('evNew')}</button><button class="sec full" id="ts">${t('evTest')}</button>
+  <p><label><input type="checkbox" id="hd" ${localStorage.getItem('evHide')==='1'?'checked':''}>${t('evHide')}</label></p><p class="mut">${t('evStore')}</p>`);
+  $('#ad').onclick = () => open(() => viewEventForm(null));
+  $('#ts').onclick = () => { if (actx && actx.state === 'suspended') actx.resume(); ringAlarm(t('evTest')); };
+  $('#hd').onchange = e => localStorage.setItem('evHide', e.target.checked ? '1' : '0');
+  root.querySelectorAll('.item').forEach(e => e.onclick = () => open(() => viewEventForm(events.find(x => x.id === e.dataset.id))));
+}
+function viewEventForm(ev){
+  const d = new Date(Date.now() + 86400000), pad2 = n => String(n).padStart(2,'0');
+  screen(ev ? t('edEdit') : t('evNew'), `<input id="n" placeholder="${t('evName')}" value="${esc(ev?.name)}">
+  <div class="mut">${t('evDate')}</div><input id="d" type="date" value="${ev?.date || (d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()))}">
+  <div class="mut">${t('evTime')}</div><input id="tm" type="time" value="${ev?.time || '09:00'}">
+  <label><input type="checkbox" id="y" ${ev?.yearly?'checked':''}>${t('evYearly')}</label>
+  <textarea id="nt" placeholder="${t('evNote')}" style="min-height:90px">${esc(ev?.note)}</textarea>
+  <button class="full" id="sv">${t('save')}</button>${ev ? `<button class="danger full" id="dl">${t('evDelBtn')}</button>` : ''}`);
+  $('#sv').onclick = async () => {
+    const n = $('#n').value.trim(), dt = $('#d').value; if (!n || !dt) return toast(t('evNeed'));
+    const o = {id: ev?.id || 'e' + Date.now().toString(36), name:n, date:dt, time:$('#tm').value || '09:00', yearly:$('#y').checked, note:$('#nt').value};
+    const old = events; events = ev ? events.map(x => x.id === ev.id ? o : x) : [...events, o];
+    try { await saveSegs(); rebuildAlarms(); goBack(); } catch (e) { events = old; toast(t('failed', e.message)); }
+  };
+  const dl = $('#dl'); if (dl) dl.onclick = async () => {
+    const old = events; events = events.filter(x => x.id !== ev.id);
+    try { await saveSegs(); rebuildAlarms(); goBack(); } catch (e) { events = old; toast(t('failed', e.message)); }
+  };
+}
+
+// ---------- নোটিফিকেশন সেন্টার ----------
+function viewNotifs(){
+  const a = getNts();
+  screen(t('ntTitle'), `<button class="sec full" id="ne">${notifLabel()}</button>
+  ${a.length ? a.map(n=>`<div class="item" style="cursor:default;${n.read?'opacity:.7':''}"><b>${n.read?'':'● '}${esc(n.title)}</b><small>${esc(n.body)} ${fmtAt(n.ts)}</small></div>`).join('') + `<div class="row"><button class="sec" id="mr">${t('ntRead')}</button><button class="danger" id="cl">${t('ntClear')}</button></div>` : `<p class="mut center" style="padding-top:40px">${t('ntNone')}</p>`}`);
+  $('#ne').onclick = async () => { await askNotif(); viewNotifs(); };
+  const mr = $('#mr'); if (mr) mr.onclick = () => { setNts(getNts().map(n => ({...n, read:true}))); updateBell(); viewNotifs(); };
+  const cl = $('#cl'); if (cl) cl.onclick = () => { setNts([]); updateBell(); viewNotifs(); };
+  if (a.some(n => !n.read)) { setNts(a.map(n => ({...n, read:true}))); updateBell(); }
+}
+
 // ---------- সাহায্য / অ্যাবাউট ----------
 function viewAbout(){
-  screen(t('abTitle'), `<h3>Secret Vault</h3><p>${t('abVer', APP_VERSION)}</p><p>${t('abText')}</p><p class="mut">${t('abLogin', esc(user.email))}</p>`, viewSettings);
+  screen(t('abTitle'), `<h3>Secret Vault</h3><p>${t('abVer', APP_VERSION)}</p><p>${t('abText')}</p><p class="mut">${t('abLogin', esc(user.email))}</p>`);
 }
 function viewHelp(){
   screen(t('hpTitle'), `<button class="full" id="ck">${t('hpCheck')}</button><pre id="res" style="display:none"></pre>
-  <h4 class="sh">${t('hpFaq')}</h4>${[1,2,3,4,5,6,7].map(n=>`<details><summary>${t('faq'+n+'q')}</summary><p>${t('faq'+n+'a')}</p></details>`).join('')}`, viewSettings);
+  <h4 class="sh">${t('hpFaq')}</h4>${[1,2,3,4,5,6,7].map(n=>`<details><summary>${t('faq'+n+'q')}</summary><p>${t('faq'+n+'a')}</p></details>`).join('')}`);
   $('#ck').onclick = async () => {
     const out = [], ok = (b, l) => out.push((b ? '✅ ' : '❌ ') + l);
     ok(navigator.onLine, t('ck_net')); ok(!!(window.crypto && crypto.subtle), t('ck_crypto')); ok(!!auth.currentUser, t('ck_login'));
@@ -774,11 +1189,47 @@ function viewHelp(){
   };
 }
 
+// ---------- PDF ভিউয়ার ----------
+async function loadPdfJs(){
+  if (window.pdfjsLib) return window.pdfjsLib;
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return window.pdfjsLib;
+}
+function viewPdf(name, bytes){
+  const blobUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+  screen(esc(name), `<div class="row"><a href="${blobUrl}" target="_blank" rel="noopener"><button class="sec" type="button">${t('pdfTab')}</button></a><button class="sec" id="em">${t('pdfEmbed')}</button></div>
+  <div id="pb" class="mut" style="margin-top:8px">${t('pdfLoading')}</div>`);
+  const box = $('#pb');
+  const useEmbed = () => { box.innerHTML = `<embed class="pdfe" src="${blobUrl}" type="application/pdf">`; };
+  $('#em').onclick = useEmbed;
+  (async () => {
+    try {
+      const lib = await loadPdfJs(), pdf = await lib.getDocument({data: new Uint8Array(bytes).slice()}).promise;
+      box.innerHTML = '';
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p), v0 = page.getViewport({scale:1});
+        const scale = Math.min(2.5, (box.clientWidth || 360) / v0.width * (window.devicePixelRatio || 1)), vp = page.getViewport({scale});
+        const c = document.createElement('canvas'); c.className = 'pdfp'; c.width = vp.width; c.height = vp.height; box.appendChild(c);
+        await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+      }
+    } catch { box.textContent = t('pdfFail'); useEmbed(); }
+  })();
+}
+
 // ---------- আইটেম যোগ / এডিট ----------
-async function viewEdit(it){
+const isPdf = n => /\.pdf$/i.test(n || '');
+async function shareItem(it, share){
+  if (!confirm(t('exWarn'))) return;
+  const files = [new File([`${it.title}\n${it.category}\n\n${it.body}`], (it.title || 'note').replace(/[^\w\u0980-\u09FF .-]/g, '') + '.txt', {type:'text/plain'})];
+  if (it.fileName) files.push(new File([await loadFile(it)], it.fileName));
+  if (share && navigator.canShare && navigator.canShare({files})) { try { await navigator.share({files, title: it.title}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  for (const f of files) { const url = URL.createObjectURL(f), a = document.createElement('a'); a.href = url; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000); await new Promise(r => setTimeout(r, 300)); }
+}
+async function viewEdit(it, defSeg = ''){
   let picked = null, pvUrl = null;
   const segOpts = [['', t('edAuto')], ...allSegIds().map(id => [id, segName(id)])];
-  const sel = it ? (it.seg || '') : (curSeg !== 'all' ? curSeg : '');
+  const sel = it ? (it.seg || '') : defSeg;
   setHTML(`<div class="wrap"><div class="bar"><h2>${it ? t('edEdit') : t('edNew')}</h2><button class="link" id="back">${t('back')}</button></div>
   <input id="t" placeholder="${t('edTitle')}" value="${esc(it?.title)}">
   <input id="c" placeholder="${t('edCat')}" value="${esc(it?.category)}">
@@ -789,36 +1240,43 @@ async function viewEdit(it){
   <br><label><input type="checkbox" id="pn" ${it?.pin ? 'checked' : ''}>${t('edPin')}</label>
   <input id="f" type="file"><div class="mut" id="fn">${it?.fileName ? '📎 ' + esc(it.fileName) : t('edFilePh')}</div>
   <div id="pv"></div>
+  <div id="pdfb">${isPdf(it?.fileName) ? `<button class="sec full" id="pdf">${t('pdfRead')}</button>` : ''}</div>
   ${it?.fileName ? `<button class="sec full" id="dl">${t('edOpen')}</button>` : ''}
+  ${it ? `<div class="row" style="margin-top:8px"><button class="sec" id="sh">${t('exShare')}</button><button class="sec" id="ex">${t('exExport')}</button></div>` : ''}
   <button class="full" id="save">${t('save')}</button>
   ${it ? `<button class="danger full" id="del">${t('toTrash')}</button>` : ''}</div>`);
-  const goBack = () => { if (pvUrl) URL.revokeObjectURL(pvUrl); viewHome(); };
-  $('#back').onclick = goBack;
+  const cleanup = () => { if (pvUrl) URL.revokeObjectURL(pvUrl); };
+  $('#back').onclick = () => { cleanup(); goBack(); };
   const showPv = (blob, name) => { if (pvUrl) URL.revokeObjectURL(pvUrl); pvUrl = URL.createObjectURL(blob); $('#pv').innerHTML = isImg(name) ? `<img class="pv" src="${pvUrl}">` : ''; };
+  const bindPdf = getBytes => { const p = $('#pdf'); if (p) p.onclick = async () => { const b = await getBytes(); open(() => viewPdf(picked?.name || it.fileName, b)); }; };
   $('#gn').onclick = () => openGen(p => { const b = $('#b'); b.value += (b.value && !b.value.endsWith('\n') ? '\n' : '') + p; });
   $('#cp').onclick = () => copyText($('#b').value);
   $('#f').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     if (f.size > MAX_FILE) { e.target.value = ''; return toast(t('big')); }
     picked = f; $('#fn').textContent = '📎 ' + f.name; showPv(f, f.name);
+    $('#pdfb').innerHTML = isPdf(f.name) ? `<button class="sec full" id="pdf">${t('pdfRead')}</button>` : ''; bindPdf(() => f.arrayBuffer());
   };
   if (it?.fileName && isImg(it.fileName)) loadFile(it).then(b => showPv(new Blob([b]), it.fileName)).catch(()=>{});
+  bindPdf(async () => picked ? picked.arrayBuffer() : (await loadFile(it)));
   const dl = $('#dl');
   if (dl) dl.onclick = async () => {
     const blob = picked ? picked : new Blob([await loadFile(it)]), url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = picked?.name || it.fileName; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
   };
+  if (it) { $('#sh').onclick = () => shareItem(it, true); $('#ex').onclick = () => shareItem(it, false); }
   $('#save').onclick = async () => {
     $('#save').disabled = true; $('#save').textContent = t('wait');
     try {
       await saveItem(it, {title:$('#t').value.trim(), category:$('#c').value.trim(), body:$('#b').value, seg:$('#sg').value, pin:$('#pn').checked, del:null,
         bytes: picked ? new Uint8Array(await picked.arrayBuffer()) : null, name: picked?.name});
-      await loadItems(); goBack();
+      await loadItems(); if (picked) notify(t('ntNewFile'));
+      cleanup(); goBack();
     } catch (e) { toast(t('failed', e.message)); $('#save').disabled = false; $('#save').textContent = t('save'); }
   };
   const del = $('#del');
   if (del) del.onclick = async () => {
-    try { await saveItem(it, fieldsOf(it, {del: Date.now()})); await loadItems(); toast(t('trashed')); goBack(); }
+    try { await saveItem(it, fieldsOf(it, {del: Date.now()})); await loadItems(); toast(t('trashed')); cleanup(); goBack(); }
     catch (e) { toast(t('failed', e.message)); }
   };
 }
